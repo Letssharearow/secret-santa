@@ -5,15 +5,8 @@ import { SingleLineInputfield } from "./SingleLineInputfield";
 import { RestrictionsManager } from "./RestrictionsManager";
 import { ToggleSwitch } from "./ToggleSwitch";
 import { GenerateButton } from "./GenerateButton";
-interface SecretSantaPair {
-  giver: string;
-  receiver: string;
-}
-
-interface Restriction {
-  weight: number;
-  names: string[];
-}
+import { Restriction, SecretSantaPair } from "../utils/model";
+import { evaluateCircle } from "../utils/evaluateCircle";
 
 export const SecretSantaApp: React.FC = () => {
   const [names, setNames] = useState<string[]>([]);
@@ -24,6 +17,10 @@ export const SecretSantaApp: React.FC = () => {
   const [pairings, setPairings] = useState<SecretSantaPair[]>([]);
 
   const addName = (name: string) => {
+    if (names.includes(name)) {
+      alert("this name was already added");
+      return;
+    }
     setNames((prevNames) => [...prevNames, name]);
   };
 
@@ -48,6 +45,22 @@ export const SecretSantaApp: React.FC = () => {
     setPairings(newPairings);
     alert("Secret Santa pairings generated!");
   };
+
+  const generateSecretSantas = (
+    names: string[],
+    restrictions: Restriction[]
+  ) => {
+    const namesCopy = [...names];
+    shuffleArray(namesCopy);
+    evaluateCircle(namesCopy, restrictions);
+  };
+
+  function shuffleArray(array: Array<any>) {
+    for (let i = array.length - 1; i >= 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [array[i], array[j]] = [array[j], array[i]];
+    }
+  }
 
   const onNameClick = (name: string) => {
     setCurrentRestriction([...currentRestriction, name]);
