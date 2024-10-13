@@ -1,26 +1,25 @@
-import "./SecretSantaApp.css";
-
 import React, { useState } from "react";
-import { SingleLineInputfield } from "./SingleLineInputfield";
-import { RestrictionsManager } from "./RestrictionsManager";
-import { ToggleSwitch } from "./ToggleSwitch";
-import { GenerateButton } from "./GenerateButton";
-import { Restriction, SecretSantaPair } from "../utils/model";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  evaluateCircle,
-  generateRandomSecretSantas,
-} from "../utils/evaluateCircle";
-import { shuffleArray } from "../utils/shuffleArray";
+  faUser,
+  faGift,
+  faDownload,
+  faBan,
+  faSnowflake,
+} from "@fortawesome/free-solid-svg-icons";
+import "./SecretSantaApp.css"; // Add your CSS styles here
+import { Restriction, SecretSantaPair } from "../utils/model";
+import { generateRandomSecretSantas } from "../utils/evaluateCircle";
+import { SingleLineInputfield } from "./SingleLineInputfield";
 import { generateSecretSantaZip } from "../utils/zipFileGenerator";
 import { AddRestrictions } from "./AddRestrictions";
-import { Restrictions } from "./Restrictions";
 import { Names } from "./Names";
+import { Restrictions } from "./Restrictions";
 
 export const SecretSantaApp: React.FC = () => {
   const [names, setNames] = useState<string[]>([]);
   const [restrictions, setRestrictions] = useState<Restriction[]>([]);
   const [currentRestriction, setCurrentRestriction] = useState<string[]>([]);
-
   const [isFullCircle, setIsFullCircle] = useState<boolean>(true);
   const [pairings, setPairings] = useState<SecretSantaPair[]>([]);
 
@@ -37,9 +36,7 @@ export const SecretSantaApp: React.FC = () => {
   };
 
   const generateSecretSanta = () => {
-    // Core logic to generate Secret Santa pairings
     let availableNames = [...names];
-
     if (availableNames.length <= 2) {
       alert("Please add at least three names!");
       return;
@@ -50,11 +47,8 @@ export const SecretSantaApp: React.FC = () => {
   };
 
   const createPairings = (names: string[]): SecretSantaPair[] => {
-    if (names.length < 2) {
-      return [];
-    }
+    if (names.length < 2) return [];
     const pairs: SecretSantaPair[] = [];
-
     let name1 = names[names.length - 1];
     let name2 = names[0];
     for (let index = 0; index < names.length; index++) {
@@ -89,27 +83,49 @@ export const SecretSantaApp: React.FC = () => {
 
   return (
     <div className="secret-santa-app">
-      <h1>Secret Santa Generator</h1>
-      {/* Step 1: Add names */}
+      <header className="app-header">
+        <h1>
+          <FontAwesomeIcon icon={faSnowflake} /> Secret Santa Generator
+        </h1>
+      </header>
+
       <SingleLineInputfield onAddName={addName} />
+
       <AddRestrictions
         currentRestriction={currentRestriction}
         onAddRestriction={onAddRestriction}
-      ></AddRestrictions>
-      <Names names={names} onNameClick={onNameClick}></Names>
+      />
+
+      <Names names={names} onNameClick={onNameClick} />
+
       <Restrictions
         onWeightChange={onWeightChange}
         restrictions={restrictions}
-      ></Restrictions>
-      <button onClick={generateSecretSanta} className="generate-button">
-        Generate Secret Santa
-      </button>
-      <button
-        disabled={pairings.length === 0}
-        onClick={() => generateSecretSantaZip(pairings)}
-      >
-        Download Zip
-      </button>
+      />
+
+      <div className="buttons">
+        <button onClick={generateSecretSanta} className="generate-button">
+          <FontAwesomeIcon icon={faGift} /> Generate Secret Santa
+        </button>
+        <button
+          disabled={pairings.length === 0}
+          onClick={() => generateSecretSantaZip(pairings)}
+        >
+          <FontAwesomeIcon icon={faDownload} /> Download Zip
+        </button>
+      </div>
+
+      {/* Pairings output */}
+      {pairings.length > 0 && (
+        <div className="pairings">
+          <h2>Pairings</h2>
+          {pairings.map((pair) => (
+            <div key={pair.giver} className="pair">
+              <FontAwesomeIcon icon={faUser} /> {pair.giver} → {pair.receiver}
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };
