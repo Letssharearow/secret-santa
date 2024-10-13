@@ -1,5 +1,5 @@
 import "./SingleLineInputfield.css";
-import React, { useState, ChangeEvent, KeyboardEvent } from "react";
+import React, { useState, ChangeEvent, KeyboardEvent, useRef } from "react";
 
 interface SingleLineInputfieldProps {
   onAddName: (name: string) => void; // Callback to send name to parent
@@ -9,6 +9,8 @@ export const SingleLineInputfield: React.FC<SingleLineInputfieldProps> = ({
   onAddName,
 }) => {
   const [name, setName] = useState<string>("");
+
+  const ref = useRef<HTMLInputElement>(null);
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     setName(e.target.value);
@@ -24,6 +26,7 @@ export const SingleLineInputfield: React.FC<SingleLineInputfieldProps> = ({
   const handleKeyPress = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
       handleAddName();
+      ref.current?.focus();
     }
   };
 
@@ -32,8 +35,9 @@ export const SingleLineInputfield: React.FC<SingleLineInputfieldProps> = ({
       <input
         type="text"
         value={name}
+        ref={ref}
         onChange={handleInputChange}
-        onKeyPress={handleKeyPress}
+        onKeyDown={handleKeyPress}
         placeholder="Enter a name..."
         className="name-input"
       />

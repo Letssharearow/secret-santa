@@ -91,13 +91,12 @@ export const SecretSantaApp: React.FC = () => {
       </header>
 
       <SingleLineInputfield onAddName={addName} />
+      <Names names={names} onNameClick={onNameClick} />
 
       <AddRestrictions
         currentRestriction={currentRestriction}
         onAddRestriction={onAddRestriction}
       />
-
-      <Names names={names} onNameClick={onNameClick} />
 
       <Restrictions
         onWeightChange={onWeightChange}

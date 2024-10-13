@@ -1,0 +1,60 @@
+/* Restrictions Styles */
+.restrictions-container {
+  margin-top: 20px;
+}
+
+.restriction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px;
+  background: rgb(255, 215, 123);
+  margin: 2px;
+}
+
+.restriction-names {
+  display: flex;
+  align-items: center;
+}
+
+.restriction {
+  display: flex;
+  align-items: center;
+  margin-right: 10px;
+}
+
+.restriction p {
+  font-family: "Quicksand", sans-serif;
+  color: #145a32;
+  margin: 0 5px;
+}
+
+.icon {
+  color: #e74c3c;
+  margin-right: 5px;
+}
+
+.restriction-weight {
+  display: flex;
+  align-items: center;
+}
+
+.restriction-weight label {
+  font-family: "Quicksand", sans-serif;
+  color: #145a32;
+  margin-right: 10px;
+}
+
+.restriction-weight input {
+  width: 60px;
+  padding: 5px;
+  border: 1px solid #2ecc71;
+  border-radius: 5px;
+  background-color: #f0f8ff;
+  color: #145a32;
+}
+
+.restriction-weight input:focus {
+  outline: none;
+  border-color: #f1c40f;
+}

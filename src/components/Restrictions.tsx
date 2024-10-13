@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { Restriction } from "../utils/model";
 import { Restriction as RestrictionComponent } from "./Restriction";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faUser, faBan } from "@fortawesome/free-solid-svg-icons";
+import "./Restrictions.css";
 
 interface Props {
   restrictions: Restriction[];
@@ -12,29 +15,33 @@ export const Restrictions: React.FC<Props> = ({
   onWeightChange,
 }: Props) => {
   return (
-    <div>
-      {restrictions.map((restriction, index) => {
-        return (
-          <span key={index} style={{ display: "flex" }}>
+    <div className="restrictions-container">
+      {restrictions.length > 0 ? (
+        restrictions.map((restriction, index) => (
+          <div key={index} className="restriction-item">
             <RestrictionComponent
               restriction={restriction.names}
             ></RestrictionComponent>
-            <label>weight:</label>
-            <input
-              type="number"
-              id="weight"
-              name="weight"
-              value={restriction.weight}
-              defaultValue={1}
-              onChange={(newValue) =>
-                onWeightChange(Number(newValue.target.value), index)
-              }
-              min="1"
-              max="100"
-            />
-          </span>
-        );
-      })}
+            <div className="restriction-weight">
+              <label htmlFor={`weight-${index}`}>Weight: </label>
+              <input
+                type="number"
+                id={`weight-${index}`}
+                name="weight"
+                value={restriction.weight}
+                defaultValue={1}
+                onChange={(newValue) =>
+                  onWeightChange(Number(newValue.target.value), index)
+                }
+                min="1"
+                max="100"
+              />
+            </div>
+          </div>
+        ))
+      ) : (
+        <p>No restrictions added yet.</p>
+      )}
     </div>
   );
 };
