@@ -1,4 +1,27 @@
 import { Restriction } from "./model";
+import { shuffleArray } from "./shuffleArray";
+
+export const generateRandomSecretSantas = (
+  names: string[],
+  restrictions: Restriction[]
+) => {
+  const namesCopy = [...names];
+  let weight = 1;
+  let threshholdWeight = 0;
+  let i = 1;
+  while (weight > threshholdWeight) {
+    shuffleArray(namesCopy);
+    weight = evaluateCircle(namesCopy, restrictions);
+    console.log("restrictions JULI_FILTER", restrictions);
+    console.log("namesCopy JULI_FILTER", namesCopy);
+    console.log("weight JULI_FILTER", weight);
+    i++;
+    if (i % 100 === 0) {
+      threshholdWeight++;
+    }
+  }
+  return { names: namesCopy, threshholdWeight };
+};
 
 export const evaluateCircle = (
   names: string[],

@@ -1,7 +1,57 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
-import { evaluateCircle, calculateRestrictionWeight } from "./evaluateCircle";
+import {
+  evaluateCircle,
+  calculateRestrictionWeight,
+  generateRandomSecretSantas,
+} from "./evaluateCircle";
 
+describe("generateRandomSecretSantas", () => {
+  it("should set the threshhold to 1", () => {
+    expect(
+      generateRandomSecretSantas(
+        ["Juli", "Vivi", "Siggi", "alice", "joe"],
+        [
+          {
+            weight: 1,
+            names: [
+              "Juli",
+              "Vivi",
+              "Juli",
+              "Siggi",
+              "Juli",
+              "alice",
+              "Juli",
+              "joe",
+            ],
+          },
+        ]
+      ).threshholdWeight
+    ).toBe(1);
+  });
+  it("should set the threshhold to 2", () => {
+    const circle = generateRandomSecretSantas(
+      ["Juli", "Vivi", "Siggi", "alice", "joe"],
+      [
+        {
+          weight: 2,
+          names: [
+            "Juli",
+            "Vivi",
+            "Juli",
+            "Siggi",
+            "Juli",
+            "alice",
+            "Juli",
+            "joe",
+          ],
+        },
+      ]
+    );
+    console.log("circle JULI_FILTER", circle);
+    expect(circle.threshholdWeight).toBe(2);
+  });
+});
 describe("evaluateCircle", () => {
   it("should return 0 if names are empty", () => {
     expect(
@@ -36,6 +86,39 @@ describe("evaluateCircle", () => {
         ]
       )
     ).toBe(17); // 5 + 3 + 2 + 7
+  });
+
+  it("should return the sum of weights for adjacent pairs 2", () => {
+    expect(
+      evaluateCircle(
+        ["Andy", "Siggi", "Mama", "Papa", "Juli", "Philipp", "Vivi", "Vere"],
+        [
+          {
+            names: ["Juli", "Vivi"],
+            weight: 1,
+          },
+          {
+            names: [
+              "Juli",
+              "Vivi",
+              "Juli",
+              "Siggi",
+              "Juli",
+              "Andy",
+              "Juli",
+              "Philipp",
+              "Juli",
+              "Vere",
+              "Juli",
+              "Mama",
+              "Juli",
+              "Papa",
+            ],
+            weight: 6,
+          },
+        ]
+      )
+    ).toBe(6); //
   });
 
   it("should handle non-adjacent pairs correctly", () => {
