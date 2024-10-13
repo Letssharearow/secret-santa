@@ -6,14 +6,22 @@ import { RestrictionsManager } from "./RestrictionsManager";
 import { ToggleSwitch } from "./ToggleSwitch";
 import { GenerateButton } from "./GenerateButton";
 import { Restriction, SecretSantaPair } from "../utils/model";
-import { evaluateCircle } from "../utils/evaluateCircle";
+import {
+  evaluateCircle,
+  generateRandomSecretSantas,
+} from "../utils/evaluateCircle";
+import { shuffleArray } from "../utils/shuffleArray";
+import { generateSecretSantaZip } from "../utils/zipFileGenerator";
+import { AddRestrictions } from "./AddRestrictions";
+import { Restrictions } from "./Restrictions";
+import { Names } from "./Names";
 
 export const SecretSantaApp: React.FC = () => {
   const [names, setNames] = useState<string[]>([]);
   const [restrictions, setRestrictions] = useState<Restriction[]>([]);
   const [currentRestriction, setCurrentRestriction] = useState<string[]>([]);
 
-  const [isFullCircle, setIsFullCircle] = useState<boolean>(false);
+  const [isFullCircle, setIsFullCircle] = useState<boolean>(true);
   const [pairings, setPairings] = useState<SecretSantaPair[]>([]);
 
   const addName = (name: string) => {
@@ -33,34 +41,29 @@ export const SecretSantaApp: React.FC = () => {
     let availableNames = [...names];
 
     if (availableNames.length <= 2) {
-      alert("Please add at least two names!");
+      alert("Please add at least three names!");
       return;
     }
-
-    let newPairings: SecretSantaPair[] = [];
-
-    // You can create a random pairing logic, avoiding restrictions here
-    // (You can adjust this logic depending on the full-circle or random pairings logic)
-
+    const output = generateRandomSecretSantas(availableNames, restrictions);
+    let newPairings: SecretSantaPair[] = createPairings(output.names);
     setPairings(newPairings);
-    alert("Secret Santa pairings generated!");
   };
 
-  const generateSecretSantas = (
-    names: string[],
-    restrictions: Restriction[]
-  ) => {
-    const namesCopy = [...names];
-    shuffleArray(namesCopy);
-    evaluateCircle(namesCopy, restrictions);
-  };
-
-  function shuffleArray(array: Array<any>) {
-    for (let i = array.length - 1; i >= 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [array[i], array[j]] = [array[j], array[i]];
+  const createPairings = (names: string[]): SecretSantaPair[] => {
+    if (names.length < 2) {
+      return [];
     }
-  }
+    const pairs: SecretSantaPair[] = [];
+
+    let name1 = names[names.length - 1];
+    let name2 = names[0];
+    for (let index = 0; index < names.length; index++) {
+      pairs.push({ giver: name1, receiver: name2 });
+      name1 = names[index];
+      name2 = names[index + 1];
+    }
+    return pairs;
+  };
 
   const onNameClick = (name: string) => {
     setCurrentRestriction([...currentRestriction, name]);
@@ -87,75 +90,26 @@ export const SecretSantaApp: React.FC = () => {
   return (
     <div className="secret-santa-app">
       <h1>Secret Santa Generator</h1>
-
       {/* Step 1: Add names */}
       <SingleLineInputfield onAddName={addName} />
-      <div style={{ display: "flex" }}>
-        {currentRestriction.map((name, index) => (
-          <>
-            <p className="name" key={index}>
-              {name}
-            </p>
-            <p>can not gift:&emsp;</p>
-          </>
-        ))}
-        <button onClick={onAddRestriction}>Add Restriction</button>
-      </div>
-      <div className="names-list">
-        {names.map((name, index) => (
-          <button
-            className="name"
-            onClick={() => onNameClick(name)}
-            key={index}
-          >
-            {name}
-          </button>
-        ))}
-      </div>
-
-      <div>
-        {restrictions.map((restriction, index) => {
-          return (
-            <span style={{ display: "flex" }}>
-              {restriction.names.map((name, index) => {
-                return (
-                  <p key={index}>
-                    {name} {" > "}
-                  </p>
-                );
-              })}
-              <label>weight:</label>
-              <input
-                type="number"
-                id="weight"
-                name="weight"
-                value={restriction.weight}
-                defaultValue={1}
-                onChange={(newValue) =>
-                  onWeightChange(Number(newValue.target.value), index)
-                }
-                min="1"
-                max="100"
-              />
-            </span>
-          );
-        })}
-      </div>
-
-      {/* Step 3: Full-circle toggle */}
-      <ToggleSwitch isFullCircle={isFullCircle} onToggle={toggleFullCircle} />
-
-      {/* Step 4: Generate button */}
-      <GenerateButton onGenerate={generateSecretSanta} />
-
-      {/* Optional: Display pairings */}
-      <div className="pairings-list">
-        {pairings.map((pair, index) => (
-          <p key={index}>
-            {pair.giver} gives a gift to {pair.receiver}
-          </p>
-        ))}
-      </div>
+      <AddRestrictions
+        currentRestriction={currentRestriction}
+        onAddRestriction={onAddRestriction}
+      ></AddRestrictions>
+      <Names names={names} onNameClick={onNameClick}></Names>
+      <Restrictions
+        onWeightChange={onWeightChange}
+        restrictions={restrictions}
+      ></Restrictions>
+      <button onClick={generateSecretSanta} className="generate-button">
+        Generate Secret Santa
+      </button>
+      <button
+        disabled={pairings.length === 0}
+        onClick={() => generateSecretSantaZip(pairings)}
+      >
+        Download Zip
+      </button>
     </div>
   );
 };

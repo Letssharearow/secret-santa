@@ -26,12 +26,3 @@ export const generateSecretSantaZip = async (pairs: SecretSantaPair[]) => {
   // Use FileSaver.js to trigger download
   saveAs(zipBlob, "SecretSanta.zip");
 };
-
-// Example usage:
-const pairs: SecretSantaPair[] = [
-  { giver: "Alice", receiver: "Bob" },
-  { giver: "Charlie", receiver: "Dana" },
-  { giver: "Eve", receiver: "Frank" },
-];
-
-generateSecretSantaZip(pairs);
