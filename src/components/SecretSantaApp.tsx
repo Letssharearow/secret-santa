@@ -4,6 +4,7 @@ import {
   faUser,
   faGift,
   faDownload,
+  faAdd,
   faBan,
   faSnowflake,
 } from "@fortawesome/free-solid-svg-icons";
