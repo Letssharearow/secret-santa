@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Restriction } from "../utils/model";
+import { Restriction as RestrictionComponent } from "./Restriction";
 
 interface Props {
   restrictions: Restriction[];
@@ -15,13 +16,9 @@ export const Restrictions: React.FC<Props> = ({
       {restrictions.map((restriction, index) => {
         return (
           <span key={index} style={{ display: "flex" }}>
-            {restriction.names.map((name, index) => {
-              return (
-                <p key={index}>
-                  {name} {" > "}
-                </p>
-              );
-            })}
+            <RestrictionComponent
+              restriction={restriction.names}
+            ></RestrictionComponent>
             <label>weight:</label>
             <input
               type="number"

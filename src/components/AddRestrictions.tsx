@@ -1,4 +1,7 @@
-import { useState } from "react";
+import { faArrowRight, faBan, faPlus } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import "./AddRestrictions.css";
+import { Restriction } from "./Restriction";
 
 interface Props {
   currentRestriction: string[];
@@ -10,16 +13,15 @@ export const AddRestrictions: React.FC<Props> = ({
   onAddRestriction,
 }: Props) => {
   return (
-    <div style={{ display: "flex" }}>
-      {currentRestriction.map((name, index) => (
-        <>
-          <p className="name" key={index}>
-            {name}
-          </p>
-          <p>can not gift:&emsp;</p>
-        </>
-      ))}
-      <button onClick={onAddRestriction}>Add Restriction</button>
+    <div className="add-restrictions-container">
+      {currentRestriction.length > 0 ? (
+        <Restriction restriction={currentRestriction}></Restriction>
+      ) : (
+        <p>No current restrictions</p>
+      )}
+      <button className="add-restriction-btn" onClick={onAddRestriction}>
+        <FontAwesomeIcon icon={faPlus} /> Add Restriction
+      </button>
     </div>
   );
 };
