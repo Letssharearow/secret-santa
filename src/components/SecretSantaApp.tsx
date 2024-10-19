@@ -38,10 +38,6 @@ export const SecretSantaApp: React.FC = () => {
 
   const generateSecretSanta = () => {
     let availableNames = [...names];
-    if (availableNames.length <= 2) {
-      alert("Please add at least three names!");
-      return;
-    }
     const output = generateRandomSecretSantas(availableNames, restrictions);
     let newPairings: SecretSantaPair[] = createPairings(output.names);
     setPairings(newPairings);

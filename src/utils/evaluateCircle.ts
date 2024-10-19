@@ -12,9 +12,6 @@ export const generateRandomSecretSantas = (
   while (weight > threshholdWeight) {
     shuffleArray(namesCopy);
     weight = evaluateCircle(namesCopy, restrictions);
-    console.log("restrictions JULI_FILTER", restrictions);
-    console.log("namesCopy JULI_FILTER", namesCopy);
-    console.log("weight JULI_FILTER", weight);
     i++;
     if (i % 100 === 0) {
       threshholdWeight++;

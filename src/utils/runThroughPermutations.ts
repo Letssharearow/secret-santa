@@ -1,50 +1,88 @@
-export const goThroughAllInputsIgnoreDuplicate = (
-  array: string[],
-  callbackFunction: (array: string[]) => void
-) => {
-  // Sort the array so we always start with lexicographically smallest element
-  array.sort();
+// Function to swap elements in the array
+function swap(array: Array<any>, index: number, j: number) {
+  [array[index], array[j]] = [array[j], array[index]];
+}
 
-  // Helper function to generate permutations and skip circular rotations
-  const permute = (inputArr: string[], currentPermutation: string[] = []) => {
-    if (inputArr.length === 0) {
-      callbackFunction(currentPermutation); // Execute the callback with the valid permutation
-      return;
+// Function to find the possible permutations.
+// Initial value of idx is 0.
+function permutations(
+  result: Array<Array<any>>,
+  array: Array<any>,
+  index: number,
+  length: number
+) {
+  if (index === array.length) {
+    result.push([...array]);
+    return;
+  }
+
+  for (let i = index; i < length; i++) {
+    swap(array, index, i);
+    permutations(result, array, index + 1, array.length);
+    swap(array, index, i); // Backtracking
+  }
+}
+
+// Function to find the possible permutations.
+// Initial value of idx is 0.
+function permutationsWithCallback(
+  array: Array<any>,
+  index: number,
+  length: number,
+  callback: (array: Array<any>) => void
+) {
+  if (index === array.length) {
+    callback(array);
+    return;
+  }
+
+  for (let i = index; i < length; i++) {
+    swap(array, index, i);
+    permutationsWithCallback(array, index + 1, array.length, callback);
+    swap(array, index, i); // Backtracking
+  }
+}
+
+// Function to get the permutations
+export function runThroughPermutationsSkipShifts<T>(array: Array<T>) {
+  const result: Array<Array<T>> = [];
+  permutations(result, array, 0, 1);
+  return result;
+}
+
+// Function to get the permutations
+export function runCallbackPermutationsSkipShifts(
+  array: Array<any>,
+  callback: (array: Array<any>) => void
+) {
+  permutationsWithCallback(array, 0, 1, callback);
+}
+
+export function hasDuplicates(array: Array<Array<any>>): boolean {
+  const normalizeRotation = (arr: any[]): string => {
+    const doubledArr = arr.concat(arr);
+    const rotations = [];
+
+    // Collect all rotations of arr
+    for (let i = 0; i < arr.length; i++) {
+      const rotation = doubledArr.slice(i, i + arr.length);
+      rotations.push(rotation);
     }
 
-    for (let i = 0; i < inputArr.length; i++) {
-      // Skip if it's not the first position and it's equal to a previously processed element
-      if (i > 0 && inputArr[i] === inputArr[0]) {
-        continue; // Skip duplicate starting elements that could lead to circular shifts
-      }
-
-      const newInput = inputArr.slice(0, i).concat(inputArr.slice(i + 1));
-      permute(newInput, currentPermutation.concat([inputArr[i]]));
-    }
+    // Sort rotations lexicographically and pick the smallest one
+    rotations.sort();
+    return rotations[0].join(",");
   };
-  // Start generating permutations with the sorted array
-  permute(array);
-};
 
-export const goThroughAllInputs = (
-  array: string[],
-  callbackFunction: (array: string[]) => void
-) => {
-  // Helper function to generate permutations
-  const permute = (inputArr: string[], currentPermutation: string[] = []) => {
-    if (inputArr.length === 0) {
-      // When no more elements are left to permute, trigger the callback
-      callbackFunction(currentPermutation);
-      return;
+  const seen = new Set<string>();
+
+  for (const arr of array) {
+    const normalized = normalizeRotation(arr);
+    if (seen.has(normalized)) {
+      return true; // Duplicate found
     }
+    seen.add(normalized);
+  }
 
-    for (let i = 0; i < inputArr.length; i++) {
-      // Generate permutations by excluding the current element and exploring further
-      const newInput = inputArr.slice(0, i).concat(inputArr.slice(i + 1));
-      permute(newInput, currentPermutation.concat([inputArr[i]]));
-    }
-  };
-
-  // Start generating permutations
-  permute(array);
-};
+  return false; // No duplicates found
+}
