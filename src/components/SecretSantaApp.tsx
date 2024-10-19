@@ -18,8 +18,10 @@ import { SecretSantaPair, Restriction } from "../utils/model";
 import { InfoMessage } from "./InfoMessage";
 import {
   getBestFromAllPermutations,
+  getBestFromAllPermutationsNonRecursive,
   runCallbackPermutationsSkipShifts,
 } from "../utils/runThroughPermutations";
+import { shuffleArray } from "../utils/shuffleArray";
 
 export const SecretSantaApp: React.FC = () => {
   const [names, setNames] = useState<string[]>([]);
@@ -43,8 +45,10 @@ export const SecretSantaApp: React.FC = () => {
 
   const generateSecretSanta = () => {
     let availableNames = [...names];
+    let shuffledNames = [...names];
+    shuffleArray(shuffledNames);
     const output = isAllPermutations
-      ? getBestFromAllPermutations(availableNames, restrictions)
+      ? getBestFromAllPermutationsNonRecursive(shuffledNames, restrictions)
       : generateRandomSecretSantas(availableNames, restrictions);
     let newPairings: SecretSantaPair[] = createPairings(output.names);
     setPairings(newPairings);

@@ -1,5 +1,6 @@
 import {
   getBestFromAllPermutations,
+  getBestFromAllPermutationsNonRecursive,
   hasDuplicates,
   runCallbackPermutationsSkipShifts,
   runThroughPermutationsSkipShifts,
@@ -13,25 +14,32 @@ describe("permutations skip duplicate", () => {
       [0, 1, 2],
       [0, 2, 1],
     ];
-    7;
+
     let result = runThroughPermutationsSkipShifts([0, 1, 2]);
     expect(result).toStrictEqual(expected);
     result = runThroughPermutationsSkipShiftsNonRecursive([0, 1, 2]);
-    expect(result).toStrictEqual(expected);
+    expect(result).toStrictEqual(expected.reverse());
   });
   it("should run through 6 permutations for an array of 4", () => {
-    const result = runThroughPermutationsSkipShifts([0, 1, 2, 3]);
-    expect(result).toStrictEqual([
+    let result = runThroughPermutationsSkipShifts([0, 1, 2, 3]);
+    const expected = [
       [0, 1, 2, 3],
       [0, 1, 3, 2],
       [0, 2, 1, 3],
       [0, 2, 3, 1],
       [0, 3, 2, 1],
       [0, 3, 1, 2],
-    ]);
+    ];
+    expect(result).toStrictEqual(expected);
+    result = runThroughPermutationsSkipShiftsNonRecursive([0, 1, 2, 3]);
+    expect(result).toStrictEqual(expected.reverse());
   });
   it("should not have duplicates", () => {
-    const result = runThroughPermutationsSkipShifts([0, 1, 2, 4, 5, 6, 7, 8]);
+    let result = runThroughPermutationsSkipShifts([0, 1, 2, 4, 5, 6, 7, 8]);
+    expect(hasDuplicates(result)).toBeFalsy();
+    result = runThroughPermutationsSkipShiftsNonRecursive([
+      0, 1, 2, 4, 5, 6, 7, 8,
+    ]);
     expect(hasDuplicates(result)).toBeFalsy();
   });
 });
@@ -53,14 +61,17 @@ describe("permutations skip duplicate with callback", () => {
     expect(mockCallback).toHaveBeenCalledTimes(5040);
   });
 });
-describe.skip("getBestFromAllPermutations", () => {
-  it("should run through 5040 permutations for an array of 9", () => {
-    const mockCallback = jest.fn();
-    const best = getBestFromAllPermutations(
-      ["", ""],
-      [{ names: [], weight: 9 }]
+describe("getBestFromAllPermutations", () => {
+  it("should select the lowest weight option", () => {
+    const best = getBestFromAllPermutationsNonRecursive(
+      ["Juli", "Siggi", "Vivi", "Andy"],
+      [
+        { names: ["Juli", "Siggi"], weight: 100 },
+        { names: ["Juli", "Vivi"], weight: 1 },
+        { names: ["Juli", "Andy"], weight: 5 },
+      ]
     );
-    expect(best).toBe([]);
+    expect(best.names).toStrictEqual(["Juli", "Vivi", "Andy", "Siggi"]);
   });
   it("should return only possible weight", () => {
     expect(
