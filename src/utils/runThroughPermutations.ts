@@ -1,3 +1,6 @@
+import { evaluateCircle } from "./evaluateNamesWithRestrictions";
+import { Restriction, Result } from "./model";
+
 // Function to swap elements in the array
 function swap(array: Array<any>, index: number, j: number) {
   [array[index], array[j]] = [array[j], array[index]];
@@ -51,11 +54,55 @@ export function runThroughPermutationsSkipShifts<T>(array: Array<T>) {
 }
 
 // Function to get the permutations
+export function runThroughPermutationsSkipShiftsNonRecursive<T>(
+  array: Array<T>
+) {
+  const stack: Array<{ index: number; length: number }> = [];
+  const result: Array<Array<T>> = [];
+
+  stack.push({ index: 0, length: 1 });
+
+  while (stack.length > 0) {
+    const { index, length } = stack.pop()!;
+
+    if (index === array.length) {
+      result.push([...array]);
+      continue;
+    }
+
+    for (let i = index; i < length; i++) {
+      swap(array, index, i);
+      stack.push({ index: index + 1, length: i + 1 });
+      swap(array, index, i); // Backtracking
+    }
+  }
+
+  return result;
+}
+
+// Function to get the permutations
 export function runCallbackPermutationsSkipShifts(
   array: Array<any>,
   callback: (array: Array<any>) => void
 ) {
   permutationsWithCallback(array, 0, 1, callback);
+}
+
+export function getBestFromAllPermutations(
+  array: Array<string>,
+  restrictions: Restriction[]
+): Result {
+  let bestPermutationScore = Number.MAX_VALUE;
+  let bestPermutation = [...array];
+
+  runCallbackPermutationsSkipShifts(array, (names) => {
+    const score = evaluateCircle(names, restrictions);
+    if (score < bestPermutationScore) {
+      bestPermutation = names;
+    }
+  });
+
+  return { names: bestPermutation, weight: bestPermutationScore };
 }
 
 export function hasDuplicates(array: Array<Array<any>>): boolean {

@@ -7,3 +7,8 @@ export interface Restriction {
   weight: number;
   names: string[];
 }
+
+export interface Result {
+  names: string[];
+  weight: number;
+}

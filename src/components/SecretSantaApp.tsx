@@ -13,15 +13,19 @@ import { Names } from "./Names";
 import { AddRestrictions } from "./AddRestrictions";
 import { Restrictions } from "./Restrictions";
 import { generateSecretSantaZip } from "../utils/zipFileGenerator";
-import { generateRandomSecretSantas } from "../utils/evaluateCircle";
+import { generateRandomSecretSantas } from "../utils/generateRandomSecretSantas";
 import { SecretSantaPair, Restriction } from "../utils/model";
 import { InfoMessage } from "./InfoMessage";
+import {
+  getBestFromAllPermutations,
+  runCallbackPermutationsSkipShifts,
+} from "../utils/runThroughPermutations";
 
 export const SecretSantaApp: React.FC = () => {
   const [names, setNames] = useState<string[]>([]);
   const [restrictions, setRestrictions] = useState<Restriction[]>([]);
   const [currentRestriction, setCurrentRestriction] = useState<string[]>([]);
-  const [isFullCircle, setIsFullCircle] = useState<boolean>(true);
+  const [isAllPermutations, setIsAllPermutations] = useState<boolean>(true);
   const [pairings, setPairings] = useState<SecretSantaPair[]>([]);
   const [showInfo, setShowInfo] = useState<boolean>(false); // State to toggle InfoMessage
 
@@ -34,12 +38,14 @@ export const SecretSantaApp: React.FC = () => {
   };
 
   const toggleFullCircle = () => {
-    setIsFullCircle((prevState) => !prevState);
+    setIsAllPermutations((prevState) => !prevState);
   };
 
   const generateSecretSanta = () => {
     let availableNames = [...names];
-    const output = generateRandomSecretSantas(availableNames, restrictions);
+    const output = isAllPermutations
+      ? getBestFromAllPermutations(availableNames, restrictions)
+      : generateRandomSecretSantas(availableNames, restrictions);
     let newPairings: SecretSantaPair[] = createPairings(output.names);
     setPairings(newPairings);
   };
@@ -122,9 +128,20 @@ export const SecretSantaApp: React.FC = () => {
 
       <div className="buttons">
         {names.length > 2 && (
-          <button onClick={generateSecretSanta} className="generate-button">
-            <FontAwesomeIcon icon={faGift} /> Generate Secret Santa
-          </button>
+          <>
+            <div className="checkbox-container">
+              <input
+                className="checkbox"
+                type="checkbox"
+                checked={isAllPermutations}
+                onInput={toggleFullCircle}
+              ></input>
+              <label>All Permutations</label>
+            </div>
+            <button onClick={generateSecretSanta} className="generate-button">
+              <FontAwesomeIcon icon={faGift} /> Generate Secret Santa
+            </button>
+          </>
         )}
         {pairings.length > 0 && (
           <button onClick={() => generateSecretSantaZip(pairings)}>

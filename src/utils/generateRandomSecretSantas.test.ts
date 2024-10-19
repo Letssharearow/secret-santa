@@ -1,10 +1,10 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
+import { generateRandomSecretSantas } from "./generateRandomSecretSantas";
 import {
   evaluateCircle,
   calculateRestrictionWeight,
-  generateRandomSecretSantas,
-} from "./evaluateCircle";
+} from "./evaluateNamesWithRestrictions";
 
 describe("generateRandomSecretSantas", () => {
   it("should set the threshhold to 1", () => {
@@ -26,7 +26,7 @@ describe("generateRandomSecretSantas", () => {
             ],
           },
         ]
-      ).threshholdWeight
+      ).weight
     ).toBe(1);
   });
   it("should set the threshhold to 2", () => {
@@ -48,8 +48,7 @@ describe("generateRandomSecretSantas", () => {
         },
       ]
     );
-    console.log("circle JULI_FILTER", circle);
-    expect(circle.threshholdWeight).toBe(2);
+    expect(circle.weight).toBe(2);
   });
 });
 describe("evaluateCircle", () => {
