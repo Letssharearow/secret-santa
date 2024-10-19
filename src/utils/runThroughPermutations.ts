@@ -26,6 +26,13 @@ function permutations(
   }
 }
 
+// Function to get the permutations
+export function runThroughPermutationsSkipShifts<T>(array: Array<T>) {
+  const result: Array<Array<T>> = [];
+  permutations(result, array, 0, 1);
+  return result;
+}
+
 // Function to find the possible permutations.
 // Initial value of idx is 0.
 function permutationsWithCallback(
@@ -46,34 +53,26 @@ function permutationsWithCallback(
   }
 }
 
-// Function to get the permutations
-export function runThroughPermutationsSkipShifts<T>(array: Array<T>) {
-  const result: Array<Array<T>> = [];
-  permutations(result, array, 0, 1);
-  return result;
-}
-
-// Function to get the permutations
 export function runThroughPermutationsSkipShiftsNonRecursive<T>(
   array: Array<T>
 ) {
-  const stack: Array<{ index: number; length: number }> = [];
   const result: Array<Array<T>> = [];
+  const stack: Array<{ array: Array<any>; index: number }> = [];
 
-  stack.push({ index: 0, length: 1 });
+  stack.push({ array: [...array], index: 1 });
 
   while (stack.length > 0) {
-    const { index, length } = stack.pop()!;
+    const { array, index } = stack.pop()!;
 
     if (index === array.length) {
       result.push([...array]);
       continue;
     }
 
-    for (let i = index; i < length; i++) {
-      swap(array, index, i);
-      stack.push({ index: index + 1, length: i + 1 });
-      swap(array, index, i); // Backtracking
+    for (let i = index; i < array.length; i++) {
+      const newArray = [...array];
+      [newArray[index], newArray[i]] = [newArray[i], newArray[index]]; // swap
+      stack.push({ array: newArray, index: index + 1 });
     }
   }
 
