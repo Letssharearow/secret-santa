@@ -1,21 +1,21 @@
 import React, { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
+  faInfoCircle,
   faUser,
   faGift,
   faDownload,
-  faAdd,
-  faBan,
   faSnowflake,
 } from "@fortawesome/free-solid-svg-icons";
-import "./SecretSantaApp.css"; // Add your CSS styles here
-import { Restriction, SecretSantaPair } from "../utils/model";
-import { generateRandomSecretSantas } from "../utils/evaluateCircle";
+import "./SecretSantaApp.css";
 import { SingleLineInputfield } from "./SingleLineInputfield";
-import { generateSecretSantaZip } from "../utils/zipFileGenerator";
-import { AddRestrictions } from "./AddRestrictions";
 import { Names } from "./Names";
+import { AddRestrictions } from "./AddRestrictions";
 import { Restrictions } from "./Restrictions";
+import { generateSecretSantaZip } from "../utils/zipFileGenerator";
+import { generateRandomSecretSantas } from "../utils/evaluateCircle";
+import { SecretSantaPair, Restriction } from "../utils/model";
+import { InfoMessage } from "./InfoMessage";
 
 export const SecretSantaApp: React.FC = () => {
   const [names, setNames] = useState<string[]>([]);
@@ -23,10 +23,11 @@ export const SecretSantaApp: React.FC = () => {
   const [currentRestriction, setCurrentRestriction] = useState<string[]>([]);
   const [isFullCircle, setIsFullCircle] = useState<boolean>(true);
   const [pairings, setPairings] = useState<SecretSantaPair[]>([]);
+  const [showInfo, setShowInfo] = useState<boolean>(false); // State to toggle InfoMessage
 
   const addName = (name: string) => {
     if (names.includes(name)) {
-      alert("this name was already added");
+      alert("This name was already added");
       return;
     }
     setNames((prevNames) => [...prevNames, name]);
@@ -68,7 +69,7 @@ export const SecretSantaApp: React.FC = () => {
       ]);
       setCurrentRestriction([]);
     } else {
-      alert("Add More names to Restriction");
+      alert("Add more names to the restriction");
     }
   };
 
@@ -90,8 +91,16 @@ export const SecretSantaApp: React.FC = () => {
     <div className="secret-santa-app">
       <header className="app-header">
         <h1>
-          <FontAwesomeIcon icon={faSnowflake} /> Secret Santa Generator
+          <FontAwesomeIcon icon={faSnowflake} /> Secret Santa Generator{" "}
+          <div
+            className={showInfo ? "info-icon-active" : "info-icon"}
+            onClick={() => setShowInfo((prev) => !prev)} // Toggle on click
+          >
+            <FontAwesomeIcon icon={faInfoCircle} />
+          </div>
         </h1>
+        {showInfo && <InfoMessage />}{" "}
+        {/* Render InfoMessage if showInfo is true */}
       </header>
 
       <SingleLineInputfield onAddName={addName} />
