@@ -3,20 +3,20 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Restriction as RestrictionModel } from "../utils/model";
 
 interface Props {
-  restriction: string[];
+  restrictions: string[];
   hideIcons?: boolean;
 }
 
 export const Restriction: React.FC<Props> = ({
-  restriction,
+  restrictions,
   hideIcons,
 }: Props) => {
   return (
     <div className="restriction-names">
-      {restriction.map((name, index) => (
+      {restrictions.map((name, index) => (
         <span key={index} className="restriction">
           <p>{name}&nbsp;</p>
-          {index !== restriction.length - 1 && (
+          {index !== restrictions.length - 1 && (
             <>
               <FontAwesomeIcon icon={faBan} className="icon" /> {/* Ban icon */}
               <FontAwesomeIcon icon={faGift} className="icon" />{" "}

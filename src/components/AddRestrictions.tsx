@@ -15,13 +15,15 @@ export const AddRestrictions: React.FC<Props> = ({
   return (
     <div className="add-restrictions-container">
       {currentRestriction.length > 0 ? (
-        <Restriction restriction={currentRestriction}></Restriction>
+        <>
+          <Restriction restrictions={currentRestriction}></Restriction>
+          <button className="add-restriction-btn" onClick={onAddRestriction}>
+            <FontAwesomeIcon icon={faPlus} /> Add Restriction
+          </button>
+        </>
       ) : (
-        <p>No current restrictions</p>
+        <p>Click Names to Add a restriction</p>
       )}
-      <button className="add-restriction-btn" onClick={onAddRestriction}>
-        <FontAwesomeIcon icon={faPlus} /> Add Restriction
-      </button>
     </div>
   );
 };

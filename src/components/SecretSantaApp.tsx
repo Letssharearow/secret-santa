@@ -76,6 +76,14 @@ export const SecretSantaApp: React.FC = () => {
     }
   };
 
+  const onDeleteRestriction = (index: number) => {
+    setRestrictions((prev) => {
+      const prev2 = [...prev];
+      prev2.splice(index, 1);
+      return prev2;
+    });
+  };
+
   const onWeightChange = (newValue: number, index: number) => {
     const newRestrictions = [...restrictions];
     newRestrictions[index].weight = newValue;
@@ -93,26 +101,31 @@ export const SecretSantaApp: React.FC = () => {
       <SingleLineInputfield onAddName={addName} />
       <Names names={names} onNameClick={onNameClick} />
 
-      <AddRestrictions
-        currentRestriction={currentRestriction}
-        onAddRestriction={onAddRestriction}
-      />
-
-      <Restrictions
-        onWeightChange={onWeightChange}
-        restrictions={restrictions}
-      />
+      {names.length > 2 && (
+        <>
+          <AddRestrictions
+            currentRestriction={currentRestriction}
+            onAddRestriction={onAddRestriction}
+          />
+          <Restrictions
+            onWeightChange={onWeightChange}
+            restrictions={restrictions}
+            onDeleteRestriction={onDeleteRestriction}
+          />
+        </>
+      )}
 
       <div className="buttons">
-        <button onClick={generateSecretSanta} className="generate-button">
-          <FontAwesomeIcon icon={faGift} /> Generate Secret Santa
-        </button>
-        <button
-          disabled={pairings.length === 0}
-          onClick={() => generateSecretSantaZip(pairings)}
-        >
-          <FontAwesomeIcon icon={faDownload} /> Download Zip
-        </button>
+        {names.length > 2 && (
+          <button onClick={generateSecretSanta} className="generate-button">
+            <FontAwesomeIcon icon={faGift} /> Generate Secret Santa
+          </button>
+        )}
+        {pairings.length > 0 && (
+          <button onClick={() => generateSecretSantaZip(pairings)}>
+            <FontAwesomeIcon icon={faDownload} /> Download Zip
+          </button>
+        )}
       </div>
 
       {/* Pairings output */}

@@ -3,14 +3,6 @@
   margin-top: 20px;
   text-align: center;
 }
-
-.restriction-names {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-bottom: 15px;
-}
-
 .restriction {
   display: flex;
   justify-content: center;

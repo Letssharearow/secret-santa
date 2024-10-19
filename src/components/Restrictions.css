@@ -15,6 +15,7 @@
 .restriction-names {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .restriction {
@@ -57,4 +58,38 @@
 .restriction-weight input:focus {
   outline: none;
   border-color: #f1c40f;
+}
+
+/* Restriction Container */
+.restrictions-container {
+  margin-top: 20px;
+}
+
+/* Single Restriction Row */
+.restriction-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px; /* Space between elements */
+}
+
+.restriction-end {
+  display: flex;
+}
+
+/* Delete Button */
+.delete-button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  color: #000000;
+  font-size: 1.2em;
+  transition: transform 0.2s ease-in-out;
+  margin-left: 20px;
+}
+
+.delete-button:hover {
+  color: #ff0000;
+  transform: scale(1.1);
 }
