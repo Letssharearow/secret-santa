@@ -30,6 +30,7 @@
   border-radius: 5px;
   cursor: pointer;
   transition: transform 0.3s;
+  margin-top: 6px;
 }
 
 .add-restriction-btn:hover {
