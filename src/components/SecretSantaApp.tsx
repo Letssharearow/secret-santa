@@ -6,6 +6,8 @@ import {
   faGift,
   faDownload,
   faSnowflake,
+  faChevronRight,
+  faChevronDown,
 } from "@fortawesome/free-solid-svg-icons";
 import "./SecretSantaApp.css";
 import { SingleLineInputfield } from "./SingleLineInputfield";
@@ -26,6 +28,7 @@ export const SecretSantaApp: React.FC = () => {
   const [isAllPermutations, setIsAllPermutations] = useState<boolean>(true);
   const [pairings, setPairings] = useState<SecretSantaPair[]>([]);
   const [showInfo, setShowInfo] = useState<boolean>(false); // State to toggle InfoMessage
+  const [showPairings, setShowPairings] = useState<boolean>(false); // State to toggle InfoMessage
 
   const addName = (name: string) => {
     if (names.includes(name)) {
@@ -153,12 +156,23 @@ export const SecretSantaApp: React.FC = () => {
       {/* Pairings output */}
       {pairings.length > 0 && (
         <div className="pairings">
-          <h2>Pairings</h2>
-          {pairings.map((pair) => (
-            <div key={pair.giver} className="pair">
-              <FontAwesomeIcon icon={faUser} /> {pair.giver} → {pair.receiver}
+          <div className="parings-header">
+            <h2>Pairings</h2>
+            <div
+              className="chevron-icon"
+              onClick={() => setShowPairings((prev) => !prev)}
+            >
+              <FontAwesomeIcon
+                icon={showPairings ? faChevronDown : faChevronRight}
+              />
             </div>
-          ))}
+          </div>
+          {showPairings &&
+            pairings.map((pair) => (
+              <div key={pair.giver} className="pair">
+                <FontAwesomeIcon icon={faUser} /> {pair.giver} → {pair.receiver}
+              </div>
+            ))}
         </div>
       )}
     </div>
