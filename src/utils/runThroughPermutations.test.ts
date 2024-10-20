@@ -1,12 +1,11 @@
 import {
   getBestFromAllPermutations,
   getBestFromAllPermutationsNonRecursive,
-  hasDuplicates,
   runCallbackPermutationsSkipShifts,
   runThroughPermutationsSkipShifts,
   runThroughPermutationsSkipShiftsNonRecursive,
 } from "./runThroughPermutations";
-import { shuffleArray } from "./shuffleArray";
+import { hasDuplicates } from "./hasDuplicates";
 
 describe("permutations skip duplicate", () => {
   it("should run through 2 permutations for an array of 3", () => {
