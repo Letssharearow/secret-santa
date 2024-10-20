@@ -121,7 +121,6 @@ export function getBestFromAllPermutationsNonRecursive<T>(
 
     if (index === array.length) {
       const score = evaluateCircle(array, restrictions);
-      console.log("score array JULI_FILTER", score, array);
       if (score < bestPermutationScore) {
         bestPermutation = array;
         bestPermutationScore = score;
