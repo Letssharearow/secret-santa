@@ -12,16 +12,12 @@ import { SingleLineInputfield } from "./SingleLineInputfield";
 import { Names } from "./Names";
 import { AddRestrictions } from "./AddRestrictions";
 import { Restrictions } from "./Restrictions";
-import { generateSecretSantaZip } from "../utils/zipFileGenerator";
-import { generateRandomSecretSantas } from "../utils/generateRandomSecretSantas";
-import { SecretSantaPair, Restriction } from "../utils/model";
+import { generateSecretSantaZip } from "../utils/common/zipFileGenerator";
+import { generateRandomSecretSantas } from "../utils/feature/generateRandomSecretSantas";
+import { SecretSantaPair, Restriction } from "../utils/common/model";
 import { InfoMessage } from "./InfoMessage";
-import {
-  getBestFromAllPermutations,
-  getBestFromAllPermutationsNonRecursive,
-  runCallbackPermutationsSkipShifts,
-} from "../utils/runThroughPermutations";
-import { shuffleArray } from "../utils/shuffleArray";
+import { shuffleArray } from "../utils/common/shuffleArray";
+import { getBestFromAllPermutationsNonRecursive } from "../utils/feature/getBestFromAllPermutationsNonRecursive";
 
 export const SecretSantaApp: React.FC = () => {
   const [names, setNames] = useState<string[]>([]);

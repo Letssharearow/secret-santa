@@ -1,6 +1,6 @@
 import { faArrowRight, faBan, faGift } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Restriction as RestrictionModel } from "../utils/model";
+import { Restriction as RestrictionModel } from "../utils/common/model";
 
 interface Props {
   restrictions: string[];

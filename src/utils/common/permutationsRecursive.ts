@@ -1,35 +1,14 @@
-import { evaluateCircle } from "./evaluateNamesWithRestrictions";
+import { evaluateCircle } from "../feature/evaluateNamesWithRestrictions";
 import { Restriction, Result } from "./model";
 
-// Function to swap elements in the array
-function swap(array: Array<any>, index: number, j: number) {
+export function swap(array: Array<any>, index: number, j: number) {
   [array[index], array[j]] = [array[j], array[index]];
-}
-
-// Function to find the possible permutations.
-// Initial value of idx is 0.
-function permutations(
-  result: Array<Array<any>>,
-  array: Array<any>,
-  index: number,
-  length: number
-) {
-  if (index === array.length) {
-    result.push([...array]);
-    return;
-  }
-
-  for (let i = index; i < length; i++) {
-    swap(array, index, i);
-    permutations(result, array, index + 1, array.length);
-    swap(array, index, i); // Backtracking
-  }
 }
 
 // Function to get the permutations
 export function runThroughPermutationsSkipShifts<T>(array: Array<T>) {
   const result: Array<Array<T>> = [];
-  permutations(result, array, 0, 1);
+  permutationsRecursive(result, array, 0, 1);
   return result;
 }
 
@@ -53,30 +32,24 @@ function permutationsWithCallback(
   }
 }
 
-export function runThroughPermutationsSkipShiftsNonRecursive<T>(
-  array: Array<T>
+// Function to find the possible permutations.
+// Initial value of idx is 0.
+export function permutationsRecursive(
+  result: Array<Array<any>>,
+  array: Array<any>,
+  index: number,
+  length: number
 ) {
-  const result: Array<Array<T>> = [];
-  const stack: Array<{ array: Array<any>; index: number }> = [];
-
-  stack.push({ array: [...array], index: 1 });
-
-  while (stack.length > 0) {
-    const { array, index } = stack.pop()!;
-
-    if (index === array.length) {
-      result.push([...array]);
-      continue;
-    }
-
-    for (let i = index; i < array.length; i++) {
-      const newArray = [...array];
-      [newArray[index], newArray[i]] = [newArray[i], newArray[index]]; // swap
-      stack.push({ array: newArray, index: index + 1 });
-    }
+  if (index === array.length) {
+    result.push([...array]);
+    return;
   }
 
-  return result;
+  for (let i = index; i < length; i++) {
+    swap(array, index, i);
+    permutationsRecursive(result, array, index + 1, array.length);
+    swap(array, index, i); // Backtracking
+  }
 }
 
 // Function to get the permutations
@@ -105,13 +78,10 @@ export function getBestFromAllPermutations(
   return { names: bestPermutation, weight: bestPermutationScore };
 }
 
-export function getBestFromAllPermutationsNonRecursive<T>(
-  array: Array<string>,
-  restrictions: Restriction[]
-): Result {
-  let bestPermutationScore = Number.MAX_VALUE;
-  let bestPermutation = [...array];
-
+export function runThroughPermutationsSkipShiftsNonRecursive<T>(
+  array: Array<T>
+) {
+  const result: Array<Array<T>> = [];
   const stack: Array<{ array: Array<any>; index: number }> = [];
 
   stack.push({ array: [...array], index: 1 });
@@ -120,14 +90,7 @@ export function getBestFromAllPermutationsNonRecursive<T>(
     const { array, index } = stack.pop()!;
 
     if (index === array.length) {
-      const score = evaluateCircle(array, restrictions);
-      if (score < bestPermutationScore) {
-        bestPermutation = array;
-        bestPermutationScore = score;
-        if (score === 0) {
-          break;
-        }
-      }
+      result.push([...array]);
       continue;
     }
 
@@ -138,5 +101,5 @@ export function getBestFromAllPermutationsNonRecursive<T>(
     }
   }
 
-  return { names: bestPermutation, weight: bestPermutationScore };
+  return result;
 }

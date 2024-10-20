@@ -1,4 +1,4 @@
-import { SecretSantaPair } from "../utils/model";
+import { SecretSantaPair } from "../utils/common/model";
 
 const Pairings = (pairings: SecretSantaPair[]) => {
   return (

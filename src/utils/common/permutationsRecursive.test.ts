@@ -1,11 +1,11 @@
+import { getBestFromAllPermutationsNonRecursive } from "../feature/getBestFromAllPermutationsNonRecursive";
+import { hasDuplicates } from "../feature/hasDuplicates";
 import {
   getBestFromAllPermutations,
-  getBestFromAllPermutationsNonRecursive,
   runCallbackPermutationsSkipShifts,
   runThroughPermutationsSkipShifts,
   runThroughPermutationsSkipShiftsNonRecursive,
-} from "./runThroughPermutations";
-import { hasDuplicates } from "./hasDuplicates";
+} from "./permutationsRecursive";
 
 describe("permutations skip duplicate", () => {
   it("should run through 2 permutations for an array of 3", () => {

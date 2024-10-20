@@ -1,6 +1,6 @@
 import { evaluateCircle } from "./evaluateNamesWithRestrictions";
-import { Restriction, Result } from "./model";
-import { shuffleArray } from "./shuffleArray";
+import { Restriction, Result } from "../common/model";
+import { shuffleArray } from "../common/shuffleArray";
 
 export const generateRandomSecretSantas = (
   names: string[],

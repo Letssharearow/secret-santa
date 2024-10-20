@@ -1,4 +1,4 @@
-import { Restriction } from "./model";
+import { Restriction } from "../common/model";
 
 export const evaluateCircle = (
   names: string[],
