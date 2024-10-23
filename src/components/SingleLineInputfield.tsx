@@ -38,7 +38,7 @@ export const SingleLineInputfield: React.FC<SingleLineInputfieldProps> = ({
         ref={ref}
         onChange={handleInputChange}
         onKeyDown={handleKeyPress}
-        placeholder="Enter a name..."
+        placeholder="Enter at least 3 names..."
         className="name-input"
       />
       <button onClick={handleAddName} className="add-button">
