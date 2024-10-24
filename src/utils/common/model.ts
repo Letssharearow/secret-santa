@@ -8,6 +8,11 @@ export interface Restriction {
   names: string[];
 }
 
+export interface ImportData {
+  names: string[];
+  restrictions: Restriction[];
+}
+
 export interface Result {
   names: string[];
   weight: number;

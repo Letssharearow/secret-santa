@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      .info-message {
+        background-color: #9cffab;
+        border: 1px solid #ccc;
+        padding: 15px;
+        border-radius: 8px;
+        text-align: left;
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .info-message h3 {
+        font-size: 1.2em;
+        color: #333;
+        margin-bottom: 10px;
+      }
+
+      .info-message ul {
+        list-style-type: disc;
+        padding-left: 20px;
+      }
+
+      .info-message li {
+        margin-bottom: 8px;
+      }
+
+      .info-message strong {
+        color: #e74c3c;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="info-message">
+      <h3>How the Secret Santa Generator Works</h3>
+      <ul>
+        <li>
+          <strong>Secret Santa:</strong> A fun way where each person is randomly
+          assigned to give a gift to someone else
+        </li>
+        <li>
+          The tool tries different ways of matching people and checks if any
+          rules are broken.
+        </li>
+        <li>
+          <strong>Restrictions:</strong> These are rules you set to make sure
+          certain people can't give gifts to each other (like family members,
+          couples or people who have gifted each other last year).
+        </li>
+        <li>
+          If no Restrictions are broken, the match is final. If Restrictions are
+          broken, the tool tries again and keeps track of how many Restrictions
+          were broken.
+        </li>
+        <li>
+          The more Restrictions that are broken, the less likely that match will
+          be chosen.
+        </li>
+        <li>
+          If the tool can't find a perfect match after a while, it will lower
+          the threshhold a bit to find the best possible match.
+        </li>
+        <li>
+          Alternatively, you can check to run through all matches. This will
+          start at a random match and permutate over all solutions and find the
+          best one. This might take a while for multiple names and multiple
+          restrictions, because it has to check for every combination all
+          restrictions
+        </li>
+        <li>
+          When it's done, you can download a zip file. It will contain a file
+          for each person, showing who they need to give a gift to. So you can
+          send each person their text-file without knowing the receiver
+        </li>
+      </ul>
+    </div>
+  </body>
+</html>

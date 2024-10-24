@@ -2,11 +2,15 @@ import "./SingleLineInputfield.css";
 import React, { useState, ChangeEvent, KeyboardEvent, useRef } from "react";
 
 interface SingleLineInputfieldProps {
-  onAddName: (name: string) => void; // Callback to send name to parent
+  onAddName: (name: string) => void;
+  placeHolder: string;
+  buttonName: string;
 }
 
 export const SingleLineInputfield: React.FC<SingleLineInputfieldProps> = ({
   onAddName,
+  placeHolder,
+  buttonName,
 }) => {
   const [name, setName] = useState<string>("");
 
@@ -38,11 +42,11 @@ export const SingleLineInputfield: React.FC<SingleLineInputfieldProps> = ({
         ref={ref}
         onChange={handleInputChange}
         onKeyDown={handleKeyPress}
-        placeholder="Enter at least 3 names..."
+        placeholder={placeHolder}
         className="name-input"
       />
       <button onClick={handleAddName} className="add-button">
-        Add Name
+        {buttonName}
       </button>
     </div>
   );

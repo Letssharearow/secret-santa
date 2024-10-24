@@ -16,10 +16,16 @@ import { AddRestrictions } from "./AddRestrictions";
 import { Restrictions } from "./Restrictions";
 import { generateSecretSantaZip } from "../utils/common/zipFileGenerator";
 import { generateRandomSecretSantas } from "../utils/feature/generateRandomSecretSantas";
-import { SecretSantaPair, Restriction } from "../utils/common/model";
+import {
+  SecretSantaPair,
+  Restriction,
+  ImportData,
+} from "../utils/common/model";
 import { InfoMessage } from "./InfoMessage";
 import { shuffleArray } from "../utils/common/shuffleArray";
 import { getBestFromAllPermutationsNonRecursive } from "../utils/feature/getBestFromAllPermutationsNonRecursive";
+import { exportFileName } from "../utils/common/constants";
+import { generateAudio } from "../utils/gtts";
 
 export const SecretSantaApp: React.FC = () => {
   const [names, setNames] = useState<string[]>([]);
@@ -29,6 +35,7 @@ export const SecretSantaApp: React.FC = () => {
   const [pairings, setPairings] = useState<SecretSantaPair[]>([]);
   const [showInfo, setShowInfo] = useState<boolean>(false); // State to toggle InfoMessage
   const [showPairings, setShowPairings] = useState<boolean>(false); // State to toggle InfoMessage
+  const [showImportField, setShowImportField] = useState<boolean>(false); // State to toggle InfoMessage
 
   const addName = (name: string) => {
     if (names.includes(name)) {
@@ -96,6 +103,24 @@ export const SecretSantaApp: React.FC = () => {
     setRestrictions(newRestrictions);
   };
 
+  const importData = (json: string) => {
+    let obj;
+    try {
+      obj = JSON.parse(json);
+    } catch (error) {
+      alert(error);
+      return;
+    }
+    const importedNames = (obj as ImportData).names;
+    if (importedNames) {
+      setNames(importedNames);
+    }
+    const importedRestrictions = (obj as ImportData).restrictions;
+    if (importedRestrictions) {
+      setRestrictions(importedRestrictions);
+    }
+  };
+
   return (
     <div className="secret-santa-app">
       <header className="app-header">
@@ -112,7 +137,28 @@ export const SecretSantaApp: React.FC = () => {
         {/* Render InfoMessage if showInfo is true */}
       </header>
 
-      <SingleLineInputfield onAddName={addName} />
+      <div style={{ display: "flex", justifyContent: "center" }}>
+        <div className="input-dialogs-container">
+          <SingleLineInputfield
+            placeHolder="Enter at least 3 names..."
+            buttonName="Add Name"
+            onAddName={addName}
+          />
+
+          {showImportField ? (
+            <SingleLineInputfield
+              placeHolder={exportFileName + "..."}
+              buttonName="Import"
+              onAddName={importData}
+            />
+          ) : (
+            <span>
+              Got an import file ready?{" "}
+              <a onClick={() => setShowImportField(true)}>Open import field</a>
+            </span>
+          )}
+        </div>
+      </div>
       <Names names={names} onNameClick={onNameClick} />
 
       {names.length > 2 && (
@@ -147,7 +193,11 @@ export const SecretSantaApp: React.FC = () => {
           </>
         )}
         {pairings.length > 0 && (
-          <button onClick={() => generateSecretSantaZip(pairings)}>
+          <button
+            onClick={() =>
+              generateSecretSantaZip(pairings, { names, restrictions })
+            }
+          >
             <FontAwesomeIcon icon={faDownload} /> Download Zip
           </button>
         )}
