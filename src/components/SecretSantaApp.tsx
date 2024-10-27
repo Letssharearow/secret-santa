@@ -37,6 +37,7 @@ export const SecretSantaApp: React.FC = () => {
   const [hasClickedDownload, setHasClickedDownload] = useState<boolean>(false);
   const [pairings, setPairings] = useState<SecretSantaPair[]>([]);
   const [showInfo, setShowInfo] = useState<boolean>(false); // State to toggle InfoMessage
+  const [showInfoAnimation, setShowInfoAnimation] = useState<boolean>(true); // State to toggle InfoMessage
   const [showPairings, setShowPairings] = useState<boolean>(false); // State to toggle InfoMessage
   const [showImportField, setShowImportField] = useState<boolean>(false); // State to toggle InfoMessage
 
@@ -130,8 +131,15 @@ export const SecretSantaApp: React.FC = () => {
         <h1>
           <FontAwesomeIcon icon={faSnowflake} /> Secret Santa Generator{" "}
           <div
-            className={showInfo ? "info-icon-active" : "info-icon"}
-            onClick={() => setShowInfo((prev) => !prev)} // Toggle on click
+            className={
+              showInfo
+                ? "info-icon-active"
+                : `info-icon ${showInfoAnimation && "info-icon-animation"}`
+            }
+            onClick={() => {
+              setShowInfoAnimation(false);
+              setShowInfo((prev) => !prev);
+            }}
           >
             <FontAwesomeIcon icon={faInfoCircle} />
           </div>
