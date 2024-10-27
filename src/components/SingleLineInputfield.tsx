@@ -24,13 +24,13 @@ export const SingleLineInputfield: React.FC<SingleLineInputfieldProps> = ({
     if (name.trim()) {
       onAddName(name); // Send name back to parent
       setName("");
+      ref.current?.focus();
     }
   };
 
   const handleKeyPress = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
       handleAddName();
-      ref.current?.focus();
     }
   };
 
