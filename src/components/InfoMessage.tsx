@@ -27,12 +27,12 @@ export const InfoMessage: React.FC<Props> = ({
           on Add Restriction
         </li>
         <li>
-          <strong>Generate Pairings:</strong> Click the "Generate" button to let
-          the algorithm work its magic.
+          <strong>Add Weight (Optional):</strong> With weights you can
+          prioritize restrictions, higher weight means higher priority
         </li>
         <li>
-          <strong>Add Weight:</strong> With weights you can prioritize
-          restrictions, higher weight means higher priority
+          <strong>Generate Pairings:</strong> Click the "Generate" button to let
+          the algorithm work its magic.
         </li>
         <li>
           <strong>View Results:</strong> See pairings directly or download

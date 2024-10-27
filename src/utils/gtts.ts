@@ -1,7 +1,7 @@
 import JSZip from "jszip";
 import { ImportData, SecretSantaPair } from "./common/model";
 import { saveAs } from "file-saver";
-import { audioText } from "./common/constants";
+import { audioText, exportFileName } from "./common/constants";
 
 function covertB64ToBlob(string: string) {
   // Convert base64 string to Blob
@@ -67,7 +67,7 @@ export const generateSecretSantaZip = async (
   }
 
   // Add importData as JSON in the zip
-  zip.file("importData.json", JSON.stringify(importData));
+  zip.file(exportFileName, JSON.stringify(importData));
 
   // Generate the zip file and trigger download
   const zipBlob = await zip.generateAsync({ type: "blob" });
