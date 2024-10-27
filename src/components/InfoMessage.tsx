@@ -10,8 +10,8 @@ export const InfoMessage: React.FC = () => {
           assigned to give a gift to someone else
         </li>
         <li>
-          The tool tries different ways of matching people and checks if any
-          rules are broken.
+          <strong>Add Names:</strong>Add all the Names you want to include in
+          the draw
         </li>
         <li>
           <strong>Restrictions:</strong> These are rules you set to make sure
@@ -19,26 +19,24 @@ export const InfoMessage: React.FC = () => {
           couples or people who have gifted each other last year).
         </li>
         <li>
-          The tool will evaluate circle of names with the restrictions. If no
-          Restrictions are broken, the match is final
+          <strong>Add Restrictions:</strong> Click on the names to add a
+          restriction. E.g if you want that "Randa" can not gift "Sarah" you
+          have to click on Randa, then Sarah and then Add Restriction
         </li>
         <li>
-          The more Restrictions that are broken, the less likely that match will
-          be chosen.
+          <strong>Add Weight:</strong> The weight is only important if you have
+          many rules. This way you can make a rule more important than another
         </li>
         <li>
-          If the tool can't find a perfect match after a while, it will lower
-          the threshhold a bit to find the best possible match.
+          <strong>Generate:</strong> If you're done setting up the names and
+          restrictions, click generate and you can either look at the results by
+          expanding them or download a zip where each file contains the
+          receiver. This way you can distribute the names without spoiling
+          yourself
         </li>
         <li>
-          Alternatively, you can check to run through all matches. This might
-          take a while for multiple names and multiple restrictions, because it
-          has to check for every combination all restrictions
-        </li>
-        <li>
-          When it's done, you can download a zip file. It will contain a file
-          for each person, showing who they need to give a gift to. So you can
-          send each person their text-file without knowing the receiver
+          <strong>Wait:</strong> Depending on your input it might take a while
+          to generate. Give it time to find the best match
         </li>
       </ul>
       <h3>The details of how it works</h3>
