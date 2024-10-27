@@ -147,7 +147,9 @@ export const SecretSantaApp: React.FC = () => {
             <FontAwesomeIcon icon={faInfoCircle} />
           </div>
         </h1>
-        {showInfo && <InfoMessage />}{" "}
+        {(showInfo || !showInfoAnimation) && (
+          <InfoMessage showDetails={showInfo} />
+        )}{" "}
         {/* Render InfoMessage if showInfo is true */}
       </header>
 
