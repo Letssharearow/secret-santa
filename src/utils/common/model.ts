@@ -8,6 +8,11 @@ export interface Restriction {
   names: string[];
 }
 
+export interface SecretSantaPair {
+  giver: string;
+  receiver: string;
+}
+
 export interface ImportData {
   names: string[];
   restrictions: Restriction[];

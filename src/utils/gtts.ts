@@ -1,3 +1,18 @@
+import JSZip from "jszip";
+import { ImportData, SecretSantaPair } from "./common/model";
+import { saveAs } from "file-saver";
+import { audioText } from "./common/constants";
+
+function covertB64ToBlob(string: string) {
+  // Convert base64 string to Blob
+  const binaryString = window.atob(string);
+  const len = binaryString.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) {
+    bytes[i] = binaryString.charCodeAt(i);
+  }
+}
+
 export async function generateAudio(text: string) {
   const response = await fetch(
     "https://texttospeech.googleapis.com/v1/text:synthesize?key=AIzaSyBspjXojc2q6f2gBmz_h6-Xpo5eKfCjvtM",
@@ -17,9 +32,46 @@ export async function generateAudio(text: string) {
   const data = await response.json();
   const audioContent = data.audioContent;
 
-  // Create and download the MP3 file
-  const link = document.createElement("a");
-  link.href = "data:audio/mp3;base64," + audioContent;
-  link.download = "speech.mp3";
-  link.click();
+  // Convert base64 string to Blob
+  const binaryString = window.atob(audioContent);
+  const len = binaryString.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) {
+    bytes[i] = binaryString.charCodeAt(i);
+  }
+  return new Blob([bytes], { type: "audio/mp3" });
 }
+
+// Function to generate the zip file with text and audio
+export const generateSecretSantaZip = async (
+  pairs: SecretSantaPair[],
+  importData: ImportData,
+  isAudioChecked: boolean = false
+) => {
+  const zip = new JSZip();
+
+  // Add a text file and its corresponding audio file for each pair
+  for (const pair of pairs) {
+    const textFileName = `${pair.giver}.txt`;
+    const audioFileName = `${pair.giver}.mp3`;
+    const fileContent = pair.receiver;
+
+    // Add the text file to the zip
+    zip.file(textFileName, fileContent);
+
+    // Generate and add the audio file to the zip
+    if (isAudioChecked) {
+      const audioBlob = await generateAudio(audioText + fileContent);
+      zip.file(audioFileName, audioBlob);
+    }
+  }
+
+  // Add importData as JSON in the zip
+  zip.file("importData.json", JSON.stringify(importData));
+
+  // Generate the zip file and trigger download
+  const zipBlob = await zip.generateAsync({ type: "blob" });
+
+  // Use FileSaver.js to trigger download
+  saveAs(zipBlob, "SecretSanta.zip");
+};

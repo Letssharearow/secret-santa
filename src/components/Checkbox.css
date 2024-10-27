@@ -1,0 +1,12 @@
+input[type="checkbox"] {
+  width: 3em;
+  height: 3rem;
+  accent-color: green;
+}
+
+.checkbox-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 10px;
+}

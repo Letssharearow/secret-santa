@@ -1,13 +1,7 @@
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
-import { ImportData, Restriction } from "./model";
+import { ImportData, Restriction, SecretSantaPair } from "./model";
 import { exportFileName } from "./constants";
-
-// Define the SecretSantaPair interface
-export interface SecretSantaPair {
-  giver: string;
-  receiver: string;
-}
 
 // Function to generate the zip file
 export const generateSecretSantaZip = async (

@@ -14,7 +14,6 @@ import { SingleLineInputfield } from "./SingleLineInputfield";
 import { Names } from "./Names";
 import { AddRestrictions } from "./AddRestrictions";
 import { Restrictions } from "./Restrictions";
-import { generateSecretSantaZip } from "../utils/common/zipFileGenerator";
 import { generateRandomSecretSantas } from "../utils/feature/generateRandomSecretSantas";
 import {
   SecretSantaPair,
@@ -25,13 +24,16 @@ import { InfoMessage } from "./InfoMessage";
 import { shuffleArray } from "../utils/common/shuffleArray";
 import { getBestFromAllPermutationsNonRecursive } from "../utils/feature/getBestFromAllPermutationsNonRecursive";
 import { exportFileName } from "../utils/common/constants";
-import { generateAudio } from "../utils/gtts";
+import { generateAudio, generateSecretSantaZip } from "../utils/gtts";
+import { Checkbox } from "./Checkbox";
 
 export const SecretSantaApp: React.FC = () => {
   const [names, setNames] = useState<string[]>([]);
   const [restrictions, setRestrictions] = useState<Restriction[]>([]);
   const [currentRestriction, setCurrentRestriction] = useState<string[]>([]);
   const [isAllPermutations, setIsAllPermutations] = useState<boolean>(true);
+  const [isAudioChecked, setIsAudioChecked] = useState<boolean>(true);
+  const [hasClickedDownload, setHasClickedDownload] = useState<boolean>(false);
   const [pairings, setPairings] = useState<SecretSantaPair[]>([]);
   const [showInfo, setShowInfo] = useState<boolean>(false); // State to toggle InfoMessage
   const [showPairings, setShowPairings] = useState<boolean>(false); // State to toggle InfoMessage
@@ -177,29 +179,40 @@ export const SecretSantaApp: React.FC = () => {
 
       <div className="buttons">
         {names.length > 2 && (
-          <>
-            <div className="checkbox-container">
-              <input
-                className="checkbox"
-                type="checkbox"
-                checked={isAllPermutations}
-                onInput={toggleFullCircle}
-              ></input>
-              <label>All Permutations</label>
-            </div>
+          <div className="download-zip-container">
+            <Checkbox
+              label={"All Permutations"}
+              checked={isAllPermutations}
+              toggle={toggleFullCircle}
+            ></Checkbox>
             <button onClick={generateSecretSanta} className="generate-button">
               <FontAwesomeIcon icon={faGift} /> Generate Secret Santa
             </button>
-          </>
+          </div>
         )}
         {pairings.length > 0 && (
-          <button
-            onClick={() =>
-              generateSecretSantaZip(pairings, { names, restrictions })
-            }
-          >
-            <FontAwesomeIcon icon={faDownload} /> Download Zip
-          </button>
+          <div className="download-zip-container">
+            <Checkbox
+              label={"Include audios"}
+              checked={isAudioChecked}
+              toggle={() => setIsAudioChecked((prev) => !prev)}
+            ></Checkbox>
+            <button
+              disabled={hasClickedDownload}
+              onClick={() =>
+                new Promise(() => {
+                  setHasClickedDownload(true);
+                  return generateSecretSantaZip(
+                    pairings,
+                    { names, restrictions },
+                    isAudioChecked
+                  );
+                }).then(() => setHasClickedDownload(false))
+              }
+            >
+              <FontAwesomeIcon icon={faDownload} /> Download Zip
+            </button>
+          </div>
         )}
       </div>
 
@@ -220,7 +233,9 @@ export const SecretSantaApp: React.FC = () => {
           {showPairings &&
             pairings.map((pair) => (
               <div key={pair.giver} className="pair">
-                <FontAwesomeIcon icon={faUser} /> {pair.giver} → {pair.receiver}
+                <FontAwesomeIcon icon={faUser} /> {pair.giver}{" "}
+                <FontAwesomeIcon icon={faGift} className="icon" />→{" "}
+                {pair.receiver}
               </div>
             ))}
         </div>
