@@ -8,6 +8,7 @@ import {
   faSnowflake,
   faChevronRight,
   faChevronDown,
+  faSpinner,
 } from "@fortawesome/free-solid-svg-icons";
 import "./SecretSantaApp.css";
 import { SingleLineInputfield } from "./SingleLineInputfield";
@@ -32,7 +33,7 @@ export const SecretSantaApp: React.FC = () => {
   const [restrictions, setRestrictions] = useState<Restriction[]>([]);
   const [currentRestriction, setCurrentRestriction] = useState<string[]>([]);
   const [isAllPermutations, setIsAllPermutations] = useState<boolean>(true);
-  const [isAudioChecked, setIsAudioChecked] = useState<boolean>(true);
+  const [isAudioChecked, setIsAudioChecked] = useState<boolean>(false);
   const [hasClickedDownload, setHasClickedDownload] = useState<boolean>(false);
   const [pairings, setPairings] = useState<SecretSantaPair[]>([]);
   const [showInfo, setShowInfo] = useState<boolean>(false); // State to toggle InfoMessage
@@ -196,21 +197,25 @@ export const SecretSantaApp: React.FC = () => {
               label={"Include audios"}
               checked={isAudioChecked}
               toggle={() => setIsAudioChecked((prev) => !prev)}
-            ></Checkbox>
+            />
             <button
               disabled={hasClickedDownload}
-              onClick={() =>
-                new Promise(() => {
-                  setHasClickedDownload(true);
-                  return generateSecretSantaZip(
-                    pairings,
-                    { names, restrictions },
-                    isAudioChecked
-                  );
-                }).then(() => setHasClickedDownload(false))
-              }
+              onClick={() => {
+                setHasClickedDownload(true);
+                generateSecretSantaZip(
+                  pairings,
+                  { names, restrictions },
+                  isAudioChecked
+                )
+                  .then(() => setHasClickedDownload(false))
+                  .catch(() => setHasClickedDownload(false)); // Ensure button re-enables on error
+              }}
             >
-              <FontAwesomeIcon icon={faDownload} /> Download Zip
+              <FontAwesomeIcon
+                icon={hasClickedDownload ? faSpinner : faDownload}
+                spin={hasClickedDownload}
+              />
+              {hasClickedDownload ? " Processing..." : " Download Zip"}
             </button>
           </div>
         )}
