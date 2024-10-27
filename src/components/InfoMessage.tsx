@@ -7,43 +7,32 @@ import "./InfoMessage.css";
 export const InfoMessage: React.FC = () => {
   return (
     <div className="info-message">
-      <div>
-        Secret Santa is a fun way where each person is randomly assigned to give
-        a gift to someone else
-      </div>
-      <h3>How to use the Secret Santa Generator</h3>
-      <ul>
+      <h2>How to Use the Secret Santa Generator</h2>
+      <ol>
         <li>
-          <strong>Add Names:</strong>Add all the Names you want to include in
-          the draw
+          <strong>Add Participants:</strong> Enter the names of everyone who
+          wants to participate.
         </li>
         <li>
-          <strong>Add Restrictions:</strong> Restrictions are rules you set to
-          make sure certain people can't give gifts to each other (like family
-          members, couples or people who have gifted each other last year).
-        </li>
-        <div>
+          <strong>Add Restrictions (Optional):</strong> Specify pairs of people
+          who shouldn't be matched (e.g., family, past gift-givers). <br></br>
           Click on the names to add a restriction, e.g if you want that "Randa"
           can not gift "Sarah" you have to click on Randa, then Sarah and then
-          Add Restriction
-        </div>
-        <br></br>
-        <li>
-          <strong>Add Weight:</strong> The weight is only important if you have
-          many rules. This way you can make a rule more important than another
+          on Add Restriction
         </li>
         <li>
-          <strong>Generate:</strong> If you're done setting up the names and
-          restrictions, click generate and you can either look at the results by
-          expanding them or download a zip where each file contains the
-          receiver. This way you can distribute the names without spoiling
-          yourself
+          <strong>Generate Pairings:</strong> Click the "Generate" button to let
+          the algorithm work its magic.
         </li>
         <li>
-          <strong>Wait:</strong> Depending on your input it might take a while
-          to generate. Give it time to find the best match
+          <strong>Add Weight:</strong> With weights you can prioritize
+          restrictions, higher weight means higher priority
         </li>
-      </ul>
+        <li>
+          <strong>View Results:</strong> See pairings directly or download
+          individual files to share with participants privately.
+        </li>
+      </ol>
       <h3>How the Algorithm exactly works</h3>
       <ul>
         <li>
