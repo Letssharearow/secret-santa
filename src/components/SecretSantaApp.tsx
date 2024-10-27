@@ -24,7 +24,10 @@ import {
 import { InfoMessage } from "./InfoMessage";
 import { shuffleArray } from "../utils/common/shuffleArray";
 import { getBestFromAllPermutationsNonRecursive } from "../utils/feature/getBestFromAllPermutationsNonRecursive";
-import { exportFileName } from "../utils/common/constants";
+import {
+  allPermuationsCheckboxLabel,
+  exportFileName,
+} from "../utils/common/constants";
 import { generateAudio, generateSecretSantaZip } from "../utils/gtts";
 import { Checkbox } from "./Checkbox";
 
@@ -190,7 +193,7 @@ export const SecretSantaApp: React.FC = () => {
         {names.length > 2 && (
           <div className="download-zip-container">
             <Checkbox
-              label={"All Permutations"}
+              label={allPermuationsCheckboxLabel}
               checked={isAllPermutations}
               toggle={toggleFullCircle}
             ></Checkbox>
