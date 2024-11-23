@@ -34,13 +34,12 @@ import { useAppDispatch, useAppSelector } from "../store/store";
 import { addName as addName2 } from "../store/secretSantaSlice";
 
 export const Body: React.FC = () => {
-  const names2 = useAppSelector((store) => store.secretSanta.names);
+  const names = useAppSelector((store) => store.secretSanta.names);
   const dispatch = useAppDispatch();
-  const setNames2 = (name: string) => {
-    dispatch(addName2(name));
+  const setNames = (names: string[]) => {
+    names.forEach((name) => dispatch(addName2(name)));
   };
 
-  const [names, setNames] = useState<string[]>([]);
   const [restrictions, setRestrictions] = useState<Restriction[]>([]);
   const [currentRestriction, setCurrentRestriction] = useState<string[]>([]);
   const [isAllPermutations, setIsAllPermutations] = useState<boolean>(true);
@@ -55,7 +54,7 @@ export const Body: React.FC = () => {
       alert("This name was already added");
       return;
     }
-    setNames((prevNames) => [...prevNames, name]);
+    setNames([name]);
   };
 
   const toggleFullCircle = () => {
@@ -200,7 +199,7 @@ export const Body: React.FC = () => {
                 setHasClickedDownload(true);
                 generateSecretSantaZip(
                   pairings,
-                  { names, restrictions },
+                  { names: names, restrictions },
                   isAudioChecked
                 )
                   .then(() => setHasClickedDownload(false))
