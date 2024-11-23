@@ -21,15 +21,15 @@ import {
   Restriction,
   ImportData,
 } from "../utils/common/model";
-import { InfoMessage } from "./InfoMessage";
 import { shuffleArray } from "../utils/common/shuffleArray";
 import { getBestFromAllPermutationsNonRecursive } from "../utils/feature/getBestFromAllPermutationsNonRecursive";
 import {
   allPermuationsCheckboxLabel,
   exportFileName,
 } from "../utils/common/constants";
-import { generateAudio, generateSecretSantaZip } from "../utils/gtts";
+import { generateSecretSantaZip } from "../utils/gtts";
 import { Checkbox } from "./Checkbox";
+import { Header } from "./header/Header";
 
 export const SecretSantaApp: React.FC = () => {
   const [names, setNames] = useState<string[]>([]);
@@ -39,8 +39,6 @@ export const SecretSantaApp: React.FC = () => {
   const [isAudioChecked, setIsAudioChecked] = useState<boolean>(false);
   const [hasClickedDownload, setHasClickedDownload] = useState<boolean>(false);
   const [pairings, setPairings] = useState<SecretSantaPair[]>([]);
-  const [showInfo, setShowInfo] = useState<boolean>(false); // State to toggle InfoMessage
-  const [showInfoAnimation, setShowInfoAnimation] = useState<boolean>(true); // State to toggle InfoMessage
   const [showPairings, setShowPairings] = useState<boolean>(false); // State to toggle InfoMessage
   const [showImportField, setShowImportField] = useState<boolean>(false); // State to toggle InfoMessage
 
@@ -130,29 +128,7 @@ export const SecretSantaApp: React.FC = () => {
 
   return (
     <div className="secret-santa-app">
-      <header className="app-header">
-        <h1>
-          <FontAwesomeIcon icon={faSnowflake} /> Secret Santa Generator{" "}
-          <div
-            className={
-              showInfo
-                ? "info-icon-active"
-                : `info-icon ${showInfoAnimation && "info-icon-animation"}`
-            }
-            onClick={() => {
-              setShowInfoAnimation(false);
-              setShowInfo((prev) => !prev);
-            }}
-          >
-            <FontAwesomeIcon icon={faInfoCircle} />
-          </div>
-        </h1>
-        {(showInfo || !showInfoAnimation) && (
-          <InfoMessage showDetails={showInfo} />
-        )}{" "}
-        {/* Render InfoMessage if showInfo is true */}
-      </header>
-
+      <Header></Header>
       <div style={{ display: "flex", justifyContent: "center" }}>
         <div className="input-dialogs-container">
           <SingleLineInputfield
