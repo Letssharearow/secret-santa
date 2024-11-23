@@ -30,8 +30,16 @@ import {
 import { generateSecretSantaZip } from "../utils/gtts";
 import { Checkbox } from "./Checkbox";
 import { Header } from "./header/Header";
+import { useAppDispatch, useAppSelector } from "../store/store";
+import { addName as addName2 } from "../store/secretSantaSlice";
 
 export const Body: React.FC = () => {
+  const names2 = useAppSelector((store) => store.secretSanta.names);
+  const dispatch = useAppDispatch();
+  const setNames2 = (name: string) => {
+    dispatch(addName2(name));
+  };
+
   const [names, setNames] = useState<string[]>([]);
   const [restrictions, setRestrictions] = useState<Restriction[]>([]);
   const [currentRestriction, setCurrentRestriction] = useState<string[]>([]);
