@@ -1,11 +1,8 @@
-import React, { useState } from "react";
-import logo from "./logo.svg";
+import { useState } from "react";
 import "./App.css";
-import { SecretSantaApp } from "./components/SecretSantaApp";
+import { SecretSantaApp } from "./components/SecretSantaApp/SecretSantaApp";
 
 function App() {
-  const [namesList, setNamesList] = useState<string[]>([]); // 'namesList' is an array of strings
-
   return (
     <div className="App">
       <SecretSantaApp />

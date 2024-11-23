@@ -31,7 +31,7 @@ import { generateSecretSantaZip } from "../utils/gtts";
 import { Checkbox } from "./Checkbox";
 import { Header } from "./header/Header";
 
-export const SecretSantaApp: React.FC = () => {
+export const Body: React.FC = () => {
   const [names, setNames] = useState<string[]>([]);
   const [restrictions, setRestrictions] = useState<Restriction[]>([]);
   const [currentRestriction, setCurrentRestriction] = useState<string[]>([]);
@@ -127,8 +127,7 @@ export const SecretSantaApp: React.FC = () => {
   };
 
   return (
-    <div className="secret-santa-app">
-      <Header></Header>
+    <>
       <div style={{ display: "flex", justifyContent: "center" }}>
         <div className="input-dialogs-container">
           <SingleLineInputfield
@@ -204,7 +203,7 @@ export const SecretSantaApp: React.FC = () => {
                 icon={hasClickedDownload ? faSpinner : faDownload}
                 spin={hasClickedDownload}
               />
-              {hasClickedDownload ? " Processing..." : " Download Zip"}
+              {hasClickedDownload ? " Processing..." : " Download Names"}
             </button>
           </div>
         )}
@@ -234,6 +233,6 @@ export const SecretSantaApp: React.FC = () => {
             ))}
         </div>
       )}
-    </div>
+    </>
   );
 };
