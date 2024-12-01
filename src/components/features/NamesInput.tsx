@@ -14,9 +14,7 @@ import { useAppDispatch, useAppSelector } from "../../store/store";
 export const NamesInput = () => {
   const names = useAppSelector((store) => store.secretSanta.names);
   const dispatch = useAppDispatch();
-  const currentRestriction = useAppSelector(
-    (store) => store.secretSanta.restricionInEdit
-  );
+
   const [showImportField, setShowImportField] = useState<boolean>(false); // State to toggle InfoMessage
 
   const onNameClick = (name: string) => {
@@ -60,7 +58,9 @@ export const NamesInput = () => {
           ) : (
             <span>
               Got an import file ready?{" "}
-              <a onClick={() => setShowImportField(true)}>Open import field</a>
+              <a href="#" onClick={() => setShowImportField(true)}>
+                Open import field
+              </a>
             </span>
           )}
         </div>

@@ -1,9 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import {
-  SecretSantaPair,
-  Restriction,
-  ImportData,
-} from "../utils/common/model";
+import { Restriction } from "../utils/common/model";
 
 interface ISecretSantaSlice {
   names: string[];
@@ -38,12 +34,28 @@ const secretSantaSlice = createSlice({
       state.names = prev2;
     },
     addCurrentRestriction: (state) => {
-      if (state.restricionInEdit)
+      if (state.restricionInEdit) {
         state.restrictions = [...state.restrictions, state.restricionInEdit];
+        state.restricionInEdit = undefined;
+      }
     },
     addNameToRestrictionInEdit: (state, action: PayloadAction<string>) => {
       if (state.restricionInEdit)
         state.restricionInEdit.names.push(action.payload);
+      else {
+        state.restricionInEdit = { names: [action.payload], weight: 1 };
+      }
+    },
+    deleteRestrictionAtIndex: (state, action: PayloadAction<number>) => {
+      const prev2 = [...state.restrictions];
+      prev2.splice(action.payload, 1);
+      state.restrictions = prev2;
+    },
+    setRestrictionAtIndex: (
+      state,
+      action: PayloadAction<{ index: number; newRestriction: Restriction }>
+    ) => {
+      state.restrictions[action.payload.index] = action.payload.newRestriction;
     },
     setRestrictions: (state, action: PayloadAction<Restriction[]>) => {
       state.restrictions = action.payload;
@@ -59,6 +71,8 @@ export const {
   removeName,
   addNameToRestrictionInEdit,
   addCurrentRestriction,
+  deleteRestrictionAtIndex,
+  setRestrictionAtIndex,
   setRestrictions,
 } = secretSantaSlice.actions;
 

@@ -1,8 +1,8 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faUser, faBan, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { Restriction as RestrictionComponent } from "./Restriction";
-import "./Restrictions.css";
+import "./RestrictionList.css";
 import { Restriction } from "../utils/common/model";
+import { faTrash } from "@fortawesome/free-solid-svg-icons";
 
 interface Props {
   restrictions: Restriction[];
@@ -10,7 +10,7 @@ interface Props {
   onDeleteRestriction: (index: number) => void; // Function to delete a restriction
 }
 
-export const Restrictions: React.FC<Props> = ({
+export const RestrictionList: React.FC<Props> = ({
   restrictions,
   onWeightChange,
   onDeleteRestriction,

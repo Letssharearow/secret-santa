@@ -1,43 +1,31 @@
-import React, { useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faInfoCircle,
-  faUser,
-  faGift,
-  faDownload,
-  faSnowflake,
-  faChevronRight,
   faChevronDown,
+  faChevronRight,
+  faDownload,
+  faGift,
   faSpinner,
+  faUser,
 } from "@fortawesome/free-solid-svg-icons";
-import "./Body.css";
-import { SingleLineInputfield } from "./common/single-line-inputfield/SingleLineInputfield";
-import { Names } from "./Names";
-import { AddRestrictions } from "./AddRestrictions";
-import { Restrictions } from "./Restrictions";
-import { generateRandomSecretSantas } from "../utils/feature/generateRandomSecretSantas";
-import {
-  SecretSantaPair,
-  Restriction,
-  ImportData,
-} from "../utils/common/model";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import React, { useState } from "react";
+import { useAppSelector } from "../store/store";
+import { allPermuationsCheckboxLabel } from "../utils/common/constants";
+import { SecretSantaPair } from "../utils/common/model";
 import { shuffleArray } from "../utils/common/shuffleArray";
+import { generateRandomSecretSantas } from "../utils/feature/generateRandomSecretSantas";
 import { getBestFromAllPermutationsNonRecursive } from "../utils/feature/getBestFromAllPermutationsNonRecursive";
-import {
-  allPermuationsCheckboxLabel,
-  exportFileName,
-} from "../utils/common/constants";
 import { generateSecretSantaZip } from "../utils/gtts";
+import "./Body.css";
 import { Checkbox } from "./common/checkbox/Checkbox";
-import { Header } from "./header/Header";
-import { useAppDispatch, useAppSelector } from "../store/store";
-import { addName } from "../store/secretSantaSlice";
 import { NamesInput } from "./features/NamesInput";
+import { Restrictions } from "./features/Restrictions";
 
 export const Body: React.FC = () => {
   const names = useAppSelector((store) => store.secretSanta.names);
+  const restrictions = useAppSelector(
+    (store) => store.secretSanta.restrictions
+  );
 
-  const [restrictions, setRestrictions] = useState<Restriction[]>([]);
   const [isAllPermutations, setIsAllPermutations] = useState<boolean>(true);
   const [isAudioChecked, setIsAudioChecked] = useState<boolean>(false);
   const [hasClickedDownload, setHasClickedDownload] = useState<boolean>(false);
@@ -72,54 +60,10 @@ export const Body: React.FC = () => {
     return pairs;
   };
 
-  const onNameClick = (name: string) => {
-    setCurrentRestriction([...currentRestriction, name]);
-  };
-
-  const onAddRestriction = () => {
-    if (currentRestriction.length > 1) {
-      setRestrictions([
-        ...restrictions,
-        { names: currentRestriction, weight: 1 },
-      ]);
-      setCurrentRestriction([]);
-    } else {
-      alert("Add more names to the restriction");
-    }
-  };
-
-  const onDeleteRestriction = (index: number) => {
-    setRestrictions((prev) => {
-      const prev2 = [...prev];
-      prev2.splice(index, 1);
-      return prev2;
-    });
-  };
-
-  const onWeightChange = (newValue: number, index: number) => {
-    const newRestrictions = [...restrictions];
-    newRestrictions[index].weight = newValue;
-    setRestrictions(newRestrictions);
-  };
-
   return (
     <>
       <NamesInput></NamesInput>
-
-      {names.length > 2 && (
-        <>
-          <AddRestrictions
-            currentRestriction={currentRestriction}
-            onAddRestriction={onAddRestriction}
-          />
-          <Restrictions
-            onWeightChange={onWeightChange}
-            restrictions={restrictions}
-            onDeleteRestriction={onDeleteRestriction}
-          />
-        </>
-      )}
-
+      <Restrictions></Restrictions>
       <div className="buttons">
         {names.length > 2 && (
           <div className="download-zip-container">
