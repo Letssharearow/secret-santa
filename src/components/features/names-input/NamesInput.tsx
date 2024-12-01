@@ -4,12 +4,13 @@ import {
   setNames,
   addNameToRestrictionInEdit,
   setRestrictions,
-} from "../../store/secretSantaSlice";
-import { exportFileName } from "../../utils/common/constants";
-import { SingleLineInputfield } from "../common/single-line-inputfield/SingleLineInputfield";
-import { ImportData } from "../../utils/common/model";
-import { Names } from "../Names";
-import { useAppDispatch, useAppSelector } from "../../store/store";
+} from "../../../store/secretSantaSlice";
+import { exportFileName } from "../../../utils/common/constants";
+import { SingleLineInputfield } from "../../common/single-line-inputfield/SingleLineInputfield";
+import { ImportData } from "../../../utils/common/model";
+import { Names } from "../../Names";
+import { useAppDispatch, useAppSelector } from "../../../store/store";
+import "./NamesInput.css";
 
 export const NamesInput = () => {
   const names = useAppSelector((store) => store.secretSanta.names);

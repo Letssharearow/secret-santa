@@ -6,6 +6,7 @@ import {
 import { useAppDispatch, useAppSelector } from "../../../store/store";
 import { AddRestrictions } from "./AddRestrictions";
 import { RestrictionList } from "./RestrictionList";
+import "./Restrictions.css";
 
 export const Restrictions = () => {
   const names = useAppSelector((store) => store.secretSanta.names);
@@ -27,7 +28,7 @@ export const Restrictions = () => {
   };
 
   const onWeightChange = (newValue: number, index: number) => {
-    const newRestriction = restrictions[index];
+    const newRestriction = { ...restrictions[index] };
     newRestriction.weight = newValue;
     dispatch(setRestrictionAtIndex({ index, newRestriction }));
   };

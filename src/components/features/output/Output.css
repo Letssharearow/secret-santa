@@ -1,0 +1,41 @@
+.buttons {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.generate-button {
+  margin-right: 10px;
+}
+
+.pair {
+  margin-top: 10px;
+}
+
+.app-header h1 {
+  color: white;
+  text-shadow: 2px 2px #145a32;
+}
+
+.parings-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.chevron-icon {
+  margin-left: 10px;
+  background-color: #f1c40f;
+  padding: 4px;
+  border-radius: 50%;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+}
+
+.download-zip-container {
+  margin-left: 20px;
+  display: flex;
+  background-color: #f0f8ff;
+  padding: 4px;
+}

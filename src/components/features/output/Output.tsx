@@ -8,14 +8,15 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useState } from "react";
-import { useAppSelector } from "../store/store";
-import { allPermuationsCheckboxLabel } from "../utils/common/constants";
-import { SecretSantaPair } from "../utils/common/model";
-import { shuffleArray } from "../utils/common/shuffleArray";
-import { generateRandomSecretSantas } from "../utils/feature/generateRandomSecretSantas";
-import { getBestFromAllPermutationsNonRecursive } from "../utils/feature/getBestFromAllPermutationsNonRecursive";
-import { generateSecretSantaZip } from "../utils/gtts";
-import { Checkbox } from "./common/checkbox/Checkbox";
+import { useAppSelector } from "../../../store/store";
+import { allPermuationsCheckboxLabel } from "../../../utils/common/constants";
+import { SecretSantaPair } from "../../../utils/common/model";
+import { shuffleArray } from "../../../utils/common/shuffleArray";
+import { generateRandomSecretSantas } from "../../../utils/feature/generateRandomSecretSantas";
+import { getBestFromAllPermutationsNonRecursive } from "../../../utils/feature/getBestFromAllPermutationsNonRecursive";
+import { generateSecretSantaZip } from "../../../utils/gtts";
+import { Checkbox } from "../../common/checkbox/Checkbox";
+import "./Output.css";
 
 export const Output = () => {
   const names = useAppSelector((store) => store.secretSanta.names);

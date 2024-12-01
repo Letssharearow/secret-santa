@@ -1,7 +1,7 @@
 import "./Body.css";
-import { NamesInput } from "./features/NamesInput";
-import { Restrictions } from "./features/Restrictions/Restrictions";
-import { Output } from "./Output";
+import { NamesInput } from "./features/names-input/NamesInput";
+import { Restrictions } from "./features/restrictions/Restrictions";
+import { Output } from "./features/output/Output";
 
 export const Body: React.FC = () => {
   return (
