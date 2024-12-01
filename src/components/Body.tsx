@@ -10,8 +10,8 @@ import {
   faChevronDown,
   faSpinner,
 } from "@fortawesome/free-solid-svg-icons";
-import "./SecretSantaApp.css";
-import { SingleLineInputfield } from "./SingleLineInputfield";
+import "./Body.css";
+import { SingleLineInputfield } from "./common/single-line-inputfield/SingleLineInputfield";
 import { Names } from "./Names";
 import { AddRestrictions } from "./AddRestrictions";
 import { Restrictions } from "./Restrictions";
@@ -28,34 +28,21 @@ import {
   exportFileName,
 } from "../utils/common/constants";
 import { generateSecretSantaZip } from "../utils/gtts";
-import { Checkbox } from "./Checkbox";
+import { Checkbox } from "./common/checkbox/Checkbox";
 import { Header } from "./header/Header";
 import { useAppDispatch, useAppSelector } from "../store/store";
-import { addName as addName2 } from "../store/secretSantaSlice";
+import { addName } from "../store/secretSantaSlice";
+import { NamesInput } from "./features/NamesInput";
 
 export const Body: React.FC = () => {
   const names = useAppSelector((store) => store.secretSanta.names);
-  const dispatch = useAppDispatch();
-  const setNames = (names: string[]) => {
-    names.forEach((name) => dispatch(addName2(name)));
-  };
 
   const [restrictions, setRestrictions] = useState<Restriction[]>([]);
-  const [currentRestriction, setCurrentRestriction] = useState<string[]>([]);
   const [isAllPermutations, setIsAllPermutations] = useState<boolean>(true);
   const [isAudioChecked, setIsAudioChecked] = useState<boolean>(false);
   const [hasClickedDownload, setHasClickedDownload] = useState<boolean>(false);
   const [pairings, setPairings] = useState<SecretSantaPair[]>([]);
   const [showPairings, setShowPairings] = useState<boolean>(false); // State to toggle InfoMessage
-  const [showImportField, setShowImportField] = useState<boolean>(false); // State to toggle InfoMessage
-
-  const addName = (name: string) => {
-    if (names.includes(name)) {
-      alert("This name was already added");
-      return;
-    }
-    setNames([name]);
-  };
 
   const toggleFullCircle = () => {
     setIsAllPermutations((prevState) => !prevState);
@@ -115,49 +102,9 @@ export const Body: React.FC = () => {
     setRestrictions(newRestrictions);
   };
 
-  const importData = (json: string) => {
-    let obj;
-    try {
-      obj = JSON.parse(json);
-    } catch (error) {
-      alert(error);
-      return;
-    }
-    const importedNames = (obj as ImportData).names;
-    if (importedNames) {
-      setNames(importedNames);
-    }
-    const importedRestrictions = (obj as ImportData).restrictions;
-    if (importedRestrictions) {
-      setRestrictions(importedRestrictions);
-    }
-  };
-
   return (
     <>
-      <div style={{ display: "flex", justifyContent: "center" }}>
-        <div className="input-dialogs-container">
-          <SingleLineInputfield
-            placeHolder="Enter at least 3 names..."
-            buttonName="Add Name"
-            onAddName={addName}
-          />
-
-          {showImportField ? (
-            <SingleLineInputfield
-              placeHolder={exportFileName + "..."}
-              buttonName="Import"
-              onAddName={importData}
-            />
-          ) : (
-            <span>
-              Got an import file ready?{" "}
-              <a onClick={() => setShowImportField(true)}>Open import field</a>
-            </span>
-          )}
-        </div>
-      </div>
-      <Names names={names} onNameClick={onNameClick} />
+      <NamesInput></NamesInput>
 
       {names.length > 2 && (
         <>

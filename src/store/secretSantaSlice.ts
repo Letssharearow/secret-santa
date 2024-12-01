@@ -8,11 +8,13 @@ import {
 interface ISecretSantaSlice {
   names: string[];
   restrictions: Restriction[];
+  restricionInEdit?: Restriction;
 }
 
 const initialState: ISecretSantaSlice = {
   names: [],
   restrictions: [],
+  restricionInEdit: undefined,
 };
 
 const secretSantaSlice = createSlice({
@@ -20,25 +22,44 @@ const secretSantaSlice = createSlice({
   initialState: initialState,
   reducers: {
     addName: (state, action: PayloadAction<string>) => {
-      // Redux Toolkit allows us to write "mutating" logic in reducers. It
-      // doesn't actually mutate the state because it uses the Immer library,
-      // which detects changes to a "draft state" and produces a brand new
-      // immutable state based off those changes.
-      // Also, no return statement is required from these functions.
       state.names.push(action.payload);
+    },
+    addNames: (state, action: PayloadAction<string[]>) => {
+      action.payload.forEach((name) => {
+        state.names.push(name);
+      });
+    },
+    setNames: (state, action: PayloadAction<string[]>) => {
+      state.names = action.payload;
     },
     removeName: (state, action: PayloadAction<number>) => {
       const prev2 = [...state.names];
       prev2.splice(action.payload, 1);
       state.names = prev2;
     },
-    addRestriction: (state, action: PayloadAction<Restriction>) => {
-      state.restrictions = [...state.restrictions, action.payload];
+    addCurrentRestriction: (state) => {
+      if (state.restricionInEdit)
+        state.restrictions = [...state.restrictions, state.restricionInEdit];
+    },
+    addNameToRestrictionInEdit: (state, action: PayloadAction<string>) => {
+      if (state.restricionInEdit)
+        state.restricionInEdit.names.push(action.payload);
+    },
+    setRestrictions: (state, action: PayloadAction<Restriction[]>) => {
+      state.restrictions = action.payload;
     },
   },
 });
 
 // Action creators are generated for each case reducer function
-export const { addName, removeName, addRestriction } = secretSantaSlice.actions;
+export const {
+  addName,
+  addNames,
+  setNames,
+  removeName,
+  addNameToRestrictionInEdit,
+  addCurrentRestriction,
+  setRestrictions,
+} = secretSantaSlice.actions;
 
 export default secretSantaSlice.reducer;
