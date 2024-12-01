@@ -2,16 +2,7 @@ import JSZip from "jszip";
 import { ImportData, SecretSantaPair } from "./common/model";
 import { saveAs } from "file-saver";
 import { audioText, exportFileName } from "./common/constants";
-
-function covertB64ToBlob(string: string) {
-  // Convert base64 string to Blob
-  const binaryString = window.atob(string);
-  const len = binaryString.length;
-  const bytes = new Uint8Array(len);
-  for (let i = 0; i < len; i++) {
-    bytes[i] = binaryString.charCodeAt(i);
-  }
-}
+import { generateChristmasGiftTag } from "./generateChristmasGiftTag";
 
 export async function generateAudio(text: string) {
   const response = await fetch(
@@ -54,7 +45,7 @@ export const generateSecretSantaZip = async (
   for (const pair of pairs) {
     const textFileName = `${pair.giver}.txt`;
     const audioFileName = `${pair.giver}.mp3`;
-    const fileContent = pair.receiver;
+    const fileContent = generateChristmasGiftTag(pair.giver);
 
     // Add the text file to the zip
     zip.file(textFileName, fileContent);
