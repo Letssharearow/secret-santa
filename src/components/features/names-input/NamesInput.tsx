@@ -4,6 +4,7 @@ import {
   setNames,
   addNameToRestrictionInEdit,
   setRestrictions,
+  removeName,
 } from "../../../store/secretSantaSlice";
 import { exportFileName } from "../../../utils/common/constants";
 import { SingleLineInputfield } from "../../common/single-line-inputfield/SingleLineInputfield";
@@ -11,12 +12,14 @@ import { ImportData } from "../../../utils/common/model";
 import { Names } from "../../Names";
 import { useAppDispatch, useAppSelector } from "../../../store/store";
 import "./NamesInput.css";
+import { ToggleSwitch } from "../../common/toggle/ToggleSwitch";
 
 export const NamesInput = () => {
   const names = useAppSelector((store) => store.secretSanta.names);
   const dispatch = useAppDispatch();
 
   const [showImportField, setShowImportField] = useState<boolean>(false); // State to toggle InfoMessage
+  const [checked, setChecked] = useState(false);
 
   const onAddName = (input: string) => {
     if (names.includes(input)) {
@@ -26,7 +29,11 @@ export const NamesInput = () => {
     }
   };
   const onNameClick = (name: string) => {
-    dispatch(addNameToRestrictionInEdit(name));
+    if (checked) {
+      dispatch(removeName(names.indexOf(name)));
+    } else {
+      dispatch(addNameToRestrictionInEdit(name));
+    }
   };
 
   const importData = (json: string) => {
@@ -51,19 +58,28 @@ export const NamesInput = () => {
     <div className="global-container">
       <div style={{ display: "flex", justifyContent: "center" }}>
         <div className="input-dialogs-container">
-          <SingleLineInputfield
-            placeHolder="Enter at least 3 names..."
-            buttonName="Add Name"
-            onAddName={onAddName}
-          />
-          <div style={{ width: "100%", height: "10px" }}></div>
-
-          {showImportField ? (
+          <div style={{ display: "flex", alignItems: "center" }}>
             <SingleLineInputfield
-              placeHolder={exportFileName + "..."}
-              buttonName="Import"
-              onAddName={importData}
+              placeHolder="Enter at least 3 names..."
+              buttonName="Add Name"
+              onAddName={onAddName}
             />
+            <div style={{ width: "10px", height: "100%" }}></div>
+            <ToggleSwitch
+              checked={checked}
+              setChecked={() => setChecked((checked) => !checked)}
+            ></ToggleSwitch>
+          </div>
+
+          {names.length > 0 ? null : showImportField ? (
+            <>
+              <div style={{ width: "100%", height: "10px" }}></div>
+              <SingleLineInputfield
+                placeHolder={exportFileName + "..."}
+                buttonName="Import"
+                onAddName={importData}
+              />
+            </>
           ) : (
             <span>
               Got an import file ready?{" "}
