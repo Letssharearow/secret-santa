@@ -1,5 +1,4 @@
-import { useState } from "react";
-
+import "./Names.css";
 interface Props {
   names: string[];
   onNameClick: (value: string) => void;

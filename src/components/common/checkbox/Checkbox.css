@@ -1,9 +1,3 @@
-input[type="checkbox"] {
-  width: 3em;
-  height: 3rem;
-  accent-color: green;
-}
-
 .checkbox-container {
   display: flex;
   flex-direction: column;

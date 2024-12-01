@@ -12,7 +12,7 @@ export const InfoMessage: React.FC<Props> = ({
   showDetails = false,
 }: Props) => {
   return (
-    <div className="info-message">
+    <div className="info-message border">
       <h2>How to Use the Secret Santa Generator</h2>
       <ol>
         <li>

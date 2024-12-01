@@ -1,12 +1,3 @@
-a {
-  color: green;
-  cursor: default;
-}
-
-a:hover {
-  color: #e74c3c;
-}
-
 .input-dialogs-container {
   display: flex;
   flex-direction: column;

@@ -1,6 +1,7 @@
 /* Restrictions Styles */
 .restrictions-container {
-  margin-top: 20px;
+  margin-top: 10px;
+  background-color: var(--onBackground);
 }
 
 .restriction-item {
@@ -8,7 +9,6 @@
   justify-content: space-between;
   align-items: center;
   padding: 6px;
-  background: rgb(255, 215, 123);
   margin: 2px;
 }
 
@@ -26,7 +26,6 @@
 
 .restriction p {
   font-family: "Quicksand", sans-serif;
-  color: #145a32;
   margin: 0 5px;
 }
 
@@ -42,7 +41,6 @@
 
 .restriction-weight label {
   font-family: "Quicksand", sans-serif;
-  color: #145a32;
   margin-right: 10px;
 }
 
@@ -58,11 +56,6 @@
 .restriction-weight input:focus {
   outline: none;
   border-color: #f1c40f;
-}
-
-/* Restriction Container */
-.restrictions-container {
-  margin-top: 20px;
 }
 
 /* Single Restriction Row */
@@ -83,13 +76,13 @@
   border: none;
   cursor: pointer;
   padding: 5px;
-  color: #000000;
+  color: var(--secondary);
   font-size: 1.2em;
   transition: transform 0.2s ease-in-out;
-  margin-left: 20px;
+  margin-left: 10px;
 }
 
 .delete-button:hover {
-  color: #ff0000;
+  color: var(--primary);
   transform: scale(1.1);
 }

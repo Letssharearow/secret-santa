@@ -18,6 +18,13 @@ export const NamesInput = () => {
 
   const [showImportField, setShowImportField] = useState<boolean>(false); // State to toggle InfoMessage
 
+  const onAddName = (input: string) => {
+    if (names.includes(input)) {
+      alert("Name already exists");
+    } else {
+      dispatch(addName(input));
+    }
+  };
   const onNameClick = (name: string) => {
     dispatch(addNameToRestrictionInEdit(name));
   };
@@ -47,8 +54,9 @@ export const NamesInput = () => {
           <SingleLineInputfield
             placeHolder="Enter at least 3 names..."
             buttonName="Add Name"
-            onAddName={(input) => dispatch(addName(input))}
+            onAddName={onAddName}
           />
+          <div style={{ width: "100%", height: "10px" }}></div>
 
           {showImportField ? (
             <SingleLineInputfield

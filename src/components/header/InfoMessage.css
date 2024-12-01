@@ -1,10 +1,9 @@
 .info-message {
-  background-color: #9cffab;
-  border: 1px solid #ccc;
   padding: 15px;
   border-radius: 8px;
   text-align: left;
   box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+  background-color: #062a00;
 }
 
 .info-message h3 {
@@ -20,8 +19,4 @@
 
 .info-message li {
   margin-bottom: 8px;
-}
-
-.info-message strong {
-  color: #e74c3c;
 }
