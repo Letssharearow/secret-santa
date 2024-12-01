@@ -38,7 +38,7 @@ export const Restrictions = () => {
   }
 
   return (
-    <>
+    <div className="global-container">
       <AddRestrictions
         currentRestriction={currentRestriction?.names ?? []}
         onAddRestriction={onAddRestriction}
@@ -51,6 +51,6 @@ export const Restrictions = () => {
           dispatch(deleteRestrictionAtIndex(index))
         }
       />
-    </>
+    </div>
   );
 };

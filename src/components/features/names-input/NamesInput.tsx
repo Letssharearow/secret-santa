@@ -41,7 +41,7 @@ export const NamesInput = () => {
   };
 
   return (
-    <>
+    <div className="global-container">
       <div style={{ display: "flex", justifyContent: "center" }}>
         <div className="input-dialogs-container">
           <SingleLineInputfield
@@ -67,6 +67,6 @@ export const NamesInput = () => {
         </div>
       </div>
       <Names names={names} onNameClick={onNameClick} />
-    </>
+    </div>
   );
 };

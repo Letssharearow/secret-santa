@@ -24,6 +24,13 @@ h1 {
   color: #e74c3c;
 }
 
+.global-container {
+  background-color: rgb(207, 169, 122);
+  padding: 8px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
 .secret-santa-app {
   max-width: 900px;
   margin: 0 auto;
@@ -107,11 +114,6 @@ body:before {
     width: 100%;
     margin-top: 10px;
   }
-}
-
-.secret-santa-app {
-  border: #145a32 solid 1px;
-  border-radius: 12px;
 }
 
 @media (prefers-reduced-motion: reduce) {

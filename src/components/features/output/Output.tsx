@@ -59,7 +59,7 @@ export const Output = () => {
   };
 
   return (
-    <>
+    <div className="global-container">
       <div className="buttons">
         {names.length > 2 && (
           <div className="download-zip-container">
@@ -126,6 +126,6 @@ export const Output = () => {
             ))}
         </div>
       )}
-    </>
+    </div>
   );
 };
