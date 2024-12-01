@@ -1,7 +1,7 @@
-import { faArrowRight, faBan, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import "./AddRestrictions.css";
 import { Restriction } from "./Restriction";
+import { faPlus } from "@fortawesome/free-solid-svg-icons";
 
 interface Props {
   currentRestriction: string[];

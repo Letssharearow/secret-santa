@@ -1,7 +1,7 @@
 import {
   allPermuationsCheckboxLabel,
   randomGeneratorThreshhold,
-} from "../utils/common/constants";
+} from "../../utils/common/constants";
 import "./InfoMessage.css";
 
 interface Props {

@@ -18,7 +18,7 @@ import { generateSecretSantaZip } from "../utils/gtts";
 import "./Body.css";
 import { Checkbox } from "./common/checkbox/Checkbox";
 import { NamesInput } from "./features/NamesInput";
-import { Restrictions } from "./features/Restrictions";
+import { Restrictions } from "./features/Restrictions/Restrictions";
 
 export const Body: React.FC = () => {
   const names = useAppSelector((store) => store.secretSanta.names);

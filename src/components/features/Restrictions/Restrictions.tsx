@@ -2,10 +2,10 @@ import {
   addCurrentRestriction,
   deleteRestrictionAtIndex,
   setRestrictionAtIndex,
-} from "../../store/secretSantaSlice";
-import { useAppDispatch, useAppSelector } from "../../store/store";
-import { AddRestrictions } from "../AddRestrictions";
-import { RestrictionList } from "../RestrictionList";
+} from "../../../store/secretSantaSlice";
+import { useAppDispatch, useAppSelector } from "../../../store/store";
+import { AddRestrictions } from "./AddRestrictions";
+import { RestrictionList } from "./RestrictionList";
 
 export const Restrictions = () => {
   const names = useAppSelector((store) => store.secretSanta.names);

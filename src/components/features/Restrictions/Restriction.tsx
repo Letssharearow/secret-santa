@@ -1,16 +1,12 @@
 import { faArrowRight, faBan, faGift } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Restriction as RestrictionModel } from "../utils/common/model";
 
 interface Props {
   restrictions: string[];
   hideIcons?: boolean;
 }
 
-export const Restriction: React.FC<Props> = ({
-  restrictions,
-  hideIcons,
-}: Props) => {
+export const Restriction: React.FC<Props> = ({ restrictions }: Props) => {
   return (
     <div className="restriction-names">
       {restrictions.map((name, index) => (

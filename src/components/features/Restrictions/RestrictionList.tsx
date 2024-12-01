@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Restriction as RestrictionComponent } from "./Restriction";
 import "./RestrictionList.css";
-import { Restriction } from "../utils/common/model";
+import { Restriction } from "../../../utils/common/model";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
 
 interface Props {

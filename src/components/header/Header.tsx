@@ -1,6 +1,6 @@
 import { faSnowflake, faInfoCircle } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { InfoMessage } from "../InfoMessage";
+import { InfoMessage } from "./InfoMessage";
 import { useState } from "react";
 import "./Header.css";
 
