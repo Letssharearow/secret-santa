@@ -45,7 +45,7 @@ export const generateSecretSantaZip = async (
   for (const pair of pairs) {
     const textFileName = `${pair.giver}.txt`;
     const audioFileName = `${pair.giver}.mp3`;
-    const fileContent = generateChristmasGiftTag(pair.giver);
+    const fileContent = generateChristmasGiftTag(pair.receiver);
 
     // Add the text file to the zip
     zip.file(textFileName, fileContent);
