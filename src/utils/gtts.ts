@@ -52,7 +52,7 @@ export const generateSecretSantaZip = async (
 
     // Generate and add the audio file to the zip
     if (isAudioChecked) {
-      const audioBlob = await generateAudio(audioText + fileContent);
+      const audioBlob = await generateAudio(audioText + pair.receiver);
       zip.file(audioFileName, audioBlob);
     }
   }
