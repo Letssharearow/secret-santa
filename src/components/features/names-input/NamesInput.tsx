@@ -12,7 +12,7 @@ import { ImportData } from "../../../utils/common/model";
 import { Names } from "../../Names";
 import { useAppDispatch, useAppSelector } from "../../../store/store";
 import "./NamesInput.css";
-import { ToggleSwitch } from "../../common/toggle/ToggleSwitch";
+import { DeleteNamesToggle } from "./DeleteNamesToggle";
 
 export const NamesInput = () => {
   const names = useAppSelector((store) => store.secretSanta.names);
@@ -65,10 +65,10 @@ export const NamesInput = () => {
               onAddName={onAddName}
             />
             <div style={{ width: "10px", height: "100%" }}></div>
-            <ToggleSwitch
+            <DeleteNamesToggle
               checked={checked}
               setChecked={() => setChecked((checked) => !checked)}
-            ></ToggleSwitch>
+            ></DeleteNamesToggle>
           </div>
 
           {names.length > 0 ? null : showImportField ? (
