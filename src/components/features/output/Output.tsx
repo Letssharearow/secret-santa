@@ -106,7 +106,7 @@ export const Output = () => {
       {pairings.length > 0 && (
         <div className="pairings">
           <div className="parings-header">
-            <h2>Pairings</h2>
+            <h2>Reveal Pairings</h2>
             <div
               className="chevron-icon"
               onClick={() => setShowPairings((prev) => !prev)}

@@ -1,7 +1,7 @@
 import JSZip from "jszip";
 import { ImportData, SecretSantaPair } from "./common/model";
 import { saveAs } from "file-saver";
-import { audioText, exportFileName } from "./common/constants";
+import { audioText, exportFileName, circleFileName } from "./common/constants";
 import { generateChristmasGiftTag } from "./generateChristmasGiftTag";
 
 export async function generateAudio(text: string) {
@@ -41,6 +41,8 @@ export const generateSecretSantaZip = async (
 ) => {
   const zip = new JSZip();
 
+  let secretCircle =
+    "Below is the full circle for the secret santa. View only if you know what you are doing\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n";
   // Add a text file and its corresponding audio file for each pair
   for (const pair of pairs) {
     const textFileName = `${pair.giver}.txt`;
@@ -55,10 +57,13 @@ export const generateSecretSantaZip = async (
       const audioBlob = await generateAudio(audioText + pair.receiver);
       zip.file(audioFileName, audioBlob);
     }
+
+    secretCircle = secretCircle + pair.giver + " -> " + pair.receiver + "\n";
   }
 
   // Add importData as JSON in the zip
   zip.file(exportFileName, JSON.stringify(importData));
+  zip.file(circleFileName, secretCircle);
 
   // Generate the zip file and trigger download
   const zipBlob = await zip.generateAsync({ type: "blob" });
