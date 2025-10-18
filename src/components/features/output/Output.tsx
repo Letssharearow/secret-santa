@@ -78,7 +78,11 @@ export const Output = () => {
             <Checkbox
               label={"Include audios"}
               checked={isAudioChecked}
-              toggle={() => setIsAudioChecked((prev) => !prev)}
+              toggle={() =>
+                alert(
+                  "this feature is disable, because google only allowed free use for a year for their audio generation tool. Please hand the text file for the blind person to a suitable candidate that will read it to them, thank you for your understanding"
+                )
+              }
             />
             <button
               disabled={hasClickedDownload}
